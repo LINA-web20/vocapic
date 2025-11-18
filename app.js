@@ -84,40 +84,40 @@ const vocabularyData = {
         { id: 'color-gray', name: 'Gris', color: '#808080', image: 'https://images.unsplash.com/photo-1534447677768-be436bb09401?w=200&h=200&fit=crop' }
     ],
     fruits: [
-        { id: 'fruit-apple', name: 'Pomme', image: 'https://images.unsplash.com/photo-1568702846914-96b305d2aaeb?w=200&h=200&fit=crop' },
-        { id: 'fruit-banana', name: 'Banane', image: 'https://images.unsplash.com/photo-1571771894821-ce9b6c11b08e?w=200&h=200&fit=crop' },
-        { id: 'fruit-orange', name: 'Orange', image: 'https://images.unsplash.com/photo-1547514701-42782101795e?w=200&h=200&fit=crop' },
-        { id: 'fruit-strawberry', name: 'Fraise', image: 'https://images.unsplash.com/photo-1464965911861-746a04b4bca6?w=200&h=200&fit=crop' },
-        { id: 'fruit-grapes', name: 'Raisin', image: 'https://images.unsplash.com/photo-1599819177318-aaabb8986e2e?w=200&h=200&fit=crop' },
-        { id: 'fruit-cherry', name: 'Cerise', image: 'https://images.unsplash.com/photo-1528821128474-27f963b062bf?w=200&h=200&fit=crop' },
-        { id: 'fruit-pineapple', name: 'Ananas', image: 'https://images.unsplash.com/photo-1550258987-190a2d41a8ba?w=200&h=200&fit=crop' },
-        { id: 'fruit-peach', name: 'Pêche', image: 'https://images.unsplash.com/photo-1629828874514-944d8c5032f6?w=200&h=200&fit=crop' },
-        { id: 'fruit-pear', name: 'Poire', image: 'https://images.unsplash.com/photo-1568471371-f0c1d8c8e3ce?w=200&h=200&fit=crop' },
-        { id: 'fruit-watermelon', name: 'Pastèque', image: 'https://images.unsplash.com/photo-1587049352846-4a222e784acc?w=200&h=200&fit=crop' }
+        { id: 'fruit-apple', name: 'Pomme', image: 'https://images.unsplash.com/photo-1560806887-1e4cd0b6cbd6?w=200&h=200&fit=crop' },
+        { id: 'fruit-banana', name: 'Banane', image: 'https://images.unsplash.com/photo-1603833665858-e61d17a86224?w=200&h=200&fit=crop' },
+        { id: 'fruit-orange', name: 'Orange', image: 'https://images.unsplash.com/photo-1580052614034-c55d20bfee3b?w=200&h=200&fit=crop' },
+        { id: 'fruit-strawberry', name: 'Fraise', image: 'https://images.unsplash.com/photo-1543528176-61b239494933?w=200&h=200&fit=crop' },
+        { id: 'fruit-grapes', name: 'Raisin', image: 'https://images.unsplash.com/photo-1537640538966-79f369143f8f?w=200&h=200&fit=crop' },
+        { id: 'fruit-cherry', name: 'Cerise', image: 'https://images.unsplash.com/photo-1591206369811-4eeb2f03bc95?w=200&h=200&fit=crop' },
+        { id: 'fruit-pineapple', name: 'Ananas', image: 'https://images.unsplash.com/photo-1589820296156-2454bb8a6ad1?w=200&h=200&fit=crop' },
+        { id: 'fruit-peach', name: 'Pêche', image: 'https://images.unsplash.com/photo-1556909172-54557c7e4fb7?w=200&h=200&fit=crop' },
+        { id: 'fruit-pear', name: 'Poire', image: 'https://images.unsplash.com/photo-1568642244716-4fa9fe12fe5e?w=200&h=200&fit=crop' },
+        { id: 'fruit-watermelon', name: 'Pastèque', image: 'https://images.unsplash.com/photo-1621583832099-2ab7b4372e12?w=200&h=200&fit=crop' }
     ],
     vegetables: [
-        { id: 'veg-carrot', name: 'Carotte', image: 'https://images.unsplash.com/photo-1598170845058-32b9d6a5da37?w=200&h=200&fit=crop' },
-        { id: 'veg-tomato', name: 'Tomate', image: 'https://images.unsplash.com/photo-1546094096-0df4bcaaa337?w=200&h=200&fit=crop' },
-        { id: 'veg-cucumber', name: 'Concombre', image: 'https://images.unsplash.com/photo-1604977042946-1eecc30f269e?w=200&h=200&fit=crop' },
-        { id: 'veg-lettuce', name: 'Laitue', image: 'https://images.unsplash.com/photo-1622206151226-18ca2c9ab4a1?w=200&h=200&fit=crop' },
-        { id: 'veg-onion', name: 'Oignon', image: 'https://images.unsplash.com/photo-1618512496248-a07fe83aa8cb?w=200&h=200&fit=crop' },
-        { id: 'veg-pepper', name: 'Poivron', image: 'https://images.unsplash.com/photo-1563565375-f3fdfdbefa83?w=200&h=200&fit=crop' },
-        { id: 'veg-potato', name: 'Pomme de terre', image: 'https://images.unsplash.com/photo-1518977676601-b53f82aba655?w=200&h=200&fit=crop' },
-        { id: 'veg-broccoli', name: 'Brocoli', image: 'https://images.unsplash.com/photo-1459411621453-7b03977f4bfc?w=200&h=200&fit=crop' },
-        { id: 'veg-corn', name: 'Maïs', image: 'https://images.unsplash.com/photo-1551754655-cd27e38d2076?w=200&h=200&fit=crop' },
-        { id: 'veg-eggplant', name: 'Aubergine', image: 'https://images.unsplash.com/photo-1659261200833-ec993c00e38c?w=200&h=200&fit=crop' }
+        { id: 'veg-carrot', name: 'Carotte', image: 'https://images.unsplash.com/photo-1447175008436-054170c2e979?w=200&h=200&fit=crop' },
+        { id: 'veg-tomato', name: 'Tomate', image: 'https://images.unsplash.com/photo-1592924357228-91a4daadcfea?w=200&h=200&fit=crop' },
+        { id: 'veg-cucumber', name: 'Concombre', image: 'https://images.unsplash.com/photo-1589927986089-35812378d2e9?w=200&h=200&fit=crop' },
+        { id: 'veg-lettuce', name: 'Laitue', image: 'https://images.unsplash.com/photo-1556801712-76c8eb07bbc9?w=200&h=200&fit=crop' },
+        { id: 'veg-onion', name: 'Oignon', image: 'https://images.unsplash.com/photo-1587486937706-7d8f33a0a5d8?w=200&h=200&fit=crop' },
+        { id: 'veg-pepper', name: 'Poivron', image: 'https://images.unsplash.com/photo-1525607551316-4a8e16d1f9ba?w=200&h=200&fit=crop' },
+        { id: 'veg-potato', name: 'Pomme de terre', image: 'https://images.unsplash.com/photo-1596868337557-0040eda10c74?w=200&h=200&fit=crop' },
+        { id: 'veg-broccoli', name: 'Brocoli', image: 'https://images.unsplash.com/photo-1583663958892-cc32e0b56984?w=200&h=200&fit=crop' },
+        { id: 'veg-corn', name: 'Maïs', image: 'https://images.unsplash.com/photo-1603735037481-56c34ee567f5?w=200&h=200&fit=crop' },
+        { id: 'veg-eggplant', name: 'Aubergine', image: 'https://images.unsplash.com/photo-1621516484466-7c1a821f4f01?w=200&h=200&fit=crop' }
     ],
     animals: [
-        { id: 'animal-cat', name: 'Chat', image: 'https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?w=200&h=200&fit=crop' },
-        { id: 'animal-dog', name: 'Chien', image: 'https://images.unsplash.com/photo-1543466835-00a7907e9de1?w=200&h=200&fit=crop' },
-        { id: 'animal-bird', name: 'Oiseau', image: 'https://images.unsplash.com/photo-1552728089-57bdde30beb3?w=200&h=200&fit=crop' },
-        { id: 'animal-fish', name: 'Poisson', image: 'https://images.unsplash.com/photo-1535591273668-578e31182c4f?w=200&h=200&fit=crop' },
-        { id: 'animal-rabbit', name: 'Lapin', image: 'https://images.unsplash.com/photo-1585110396000-c9ffd4e4b308?w=200&h=200&fit=crop' },
-        { id: 'animal-elephant', name: 'Éléphant', image: 'https://images.unsplash.com/photo-1564760055775-d63b17a55c44?w=200&h=200&fit=crop' },
-        { id: 'animal-lion', name: 'Lion', image: 'https://images.unsplash.com/photo-1546182990-dffeafbe841d?w=200&h=200&fit=crop' },
-        { id: 'animal-cow', name: 'Vache', image: 'https://images.unsplash.com/photo-1516467508483-a7212febe31a?w=200&h=200&fit=crop' },
-        { id: 'animal-horse', name: 'Cheval', image: 'https://images.unsplash.com/photo-1553284965-83fd3e82fa5a?w=200&h=200&fit=crop' },
-        { id: 'animal-butterfly', name: 'Papillon', image: 'https://images.unsplash.com/photo-1526336024174-e58f5cdd8e13?w=200&h=200&fit=crop' }
+        { id: 'animal-cat', name: 'Chat', image: 'https://images.unsplash.com/photo-1574158622682-e40e69881006?w=200&h=200&fit=crop' },
+        { id: 'animal-dog', name: 'Chien', image: 'https://images.unsplash.com/photo-1587300003388-59208cc962cb?w=200&h=200&fit=crop' },
+        { id: 'animal-bird', name: 'Oiseau', image: 'https://images.unsplash.com/photo-1444464666168-49d633b86797?w=200&h=200&fit=crop' },
+        { id: 'animal-fish', name: 'Poisson', image: 'https://images.unsplash.com/photo-1520990269108-4f2d8f1d8e2a?w=200&h=200&fit=crop' },
+        { id: 'animal-rabbit', name: 'Lapin', image: 'https://images.unsplash.com/photo-1535241749838-299277b6305f?w=200&h=200&fit=crop' },
+        { id: 'animal-elephant', name: 'Éléphant', image: 'https://images.unsplash.com/photo-1557050543-4d5f4e07ef46?w=200&h=200&fit=crop' },
+        { id: 'animal-lion', name: 'Lion', image: 'https://images.unsplash.com/photo-1614027164847-1b28cfe1df60?w=200&h=200&fit=crop' },
+        { id: 'animal-cow', name: 'Vache', image: 'https://images.unsplash.com/photo-1560493676-04071c5f467b?w=200&h=200&fit=crop' },
+        { id: 'animal-horse', name: 'Cheval', image: 'https://images.unsplash.com/photo-1551884831-bbf3cdc6469e?w=200&h=200&fit=crop' },
+        { id: 'animal-butterfly', name: 'Papillon', image: 'https://images.unsplash.com/photo-1593200719366-2c81f2499c41?w=200&h=200&fit=crop' }
     ],
     shapes: [
         { id: 'shape-circle', name: 'Cercle', shape: 'circle', color: '#FF6B6B' },
@@ -128,16 +128,16 @@ const vocabularyData = {
         { id: 'shape-heart', name: 'Cœur', shape: 'heart', color: '#FF6B9D' }
     ],
     body: [
-        { id: 'body-head', name: 'Tête', image: 'https://images.unsplash.com/photo-1503104834685-7205e8607eb9?w=200&h=200&fit=crop' },
-        { id: 'body-hand', name: 'Main', image: 'https://images.unsplash.com/photo-1591035897819-f4bdf739f446?w=200&h=200&fit=crop' },
-        { id: 'body-foot', name: 'Pied', image: 'https://images.unsplash.com/photo-1577982787983-e07c6730f2d5?w=200&h=200&fit=crop' },
-        { id: 'body-eye', name: 'Œil', image: 'https://images.unsplash.com/photo-1571513722275-4b41940f54b8?w=200&h=200&fit=crop' },
-        { id: 'body-ear', name: 'Oreille', image: 'https://images.unsplash.com/photo-1616628188550-808682f3926d?w=200&h=200&fit=crop' },
-        { id: 'body-nose', name: 'Nez', image: 'https://images.unsplash.com/photo-1531747118685-ca8fa6e08806?w=200&h=200&fit=crop' },
-        { id: 'body-mouth', name: 'Bouche', image: 'https://images.unsplash.com/photo-1606811841689-23dfddce3e95?w=200&h=200&fit=crop' },
-        { id: 'body-arm', name: 'Bras', image: 'https://images.unsplash.com/photo-1530268729831-4b0b9e170218?w=200&h=200&fit=crop' },
-        { id: 'body-leg', name: 'Jambe', image: 'https://images.unsplash.com/photo-1434682881908-b43d0467b798?w=200&h=200&fit=crop' },
-        { id: 'body-finger', name: 'Doigt', image: 'https://images.unsplash.com/photo-1556565681-97d7e204e9fe?w=200&h=200&fit=crop' }
+        { id: 'body-head', name: 'Tête', image: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=200&h=200&fit=crop' },
+        { id: 'body-hand', name: 'Main', image: 'https://images.unsplash.com/photo-1584308972272-9e4e7685e80f?w=200&h=200&fit=crop' },
+        { id: 'body-foot', name: 'Pied', image: 'https://images.unsplash.com/photo-1520452112805-c6692c840af0?w=200&h=200&fit=crop' },
+        { id: 'body-eye', name: 'Œil', image: 'https://images.unsplash.com/photo-1585034394616-6b63e25e4023?w=200&h=200&fit=crop' },
+        { id: 'body-ear', name: 'Oreille', image: 'https://images.unsplash.com/photo-1617093727343-374698b1b08d?w=200&h=200&fit=crop' },
+        { id: 'body-nose', name: 'Nez', image: 'https://images.unsplash.com/photo-1614465853827-6a757ffe78ac?w=200&h=200&fit=crop' },
+        { id: 'body-mouth', name: 'Bouche', image: 'https://images.unsplash.com/photo-1559291001-693fb9166cda?w=200&h=200&fit=crop' },
+        { id: 'body-arm', name: 'Bras', image: 'https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=200&h=200&fit=crop' },
+        { id: 'body-leg', name: 'Jambe', image: 'https://images.unsplash.com/photo-1626949031774-1bff6f5bc0f4?w=200&h=200&fit=crop' },
+        { id: 'body-finger', name: 'Doigt', image: 'https://images.unsplash.com/photo-1615485500704-8e990f9900f7?w=200&h=200&fit=crop' }
     ]
 };
 
