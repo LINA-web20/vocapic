@@ -1,18 +1,18 @@
-# 🌟 تعلم الفرنسية للأطفال - Learn French for Kids
+# 🎓 Apprendre le Français - Maternelle
 
-Site web éducatif interactif pour apprendre le français aux enfants de la petite section préscolaire.
+Plateforme éducative interactive pour l'apprentissage du français en maternelle. Site entièrement en français avec une architecture moderne et professionnelle.
 
-## ✨ Nouvelles fonctionnalités
+## ✨ Fonctionnalités principales
 
-### 📚 Catégories de vocabulaire étendues
-- **Lettres** (26 lettres de l'alphabet)
-- **Chiffres** (0-10)
-- **Couleurs** (11 couleurs)
-- **Fruits** (10 fruits)
-- **Légumes** (10 légumes)
-- **🆕 Animaux** (10 animaux)
-- **🆕 Formes géométriques** (8 formes)
-- **🆕 Parties du corps** (10 parties)
+### 📚 Catégories de vocabulaire
+- **Alphabet** (26 lettres de A à Z)
+- **Nombres** (0 à 5 pour la petite section)
+- **Couleurs** (11 couleurs avec images réalistes)
+- **Fruits** (10 fruits avec photos)
+- **Légumes** (10 légumes avec photos)
+- **Animaux** (10 animaux avec photos)
+- **Formes géométriques** (6 formes essentielles : cercle, carré, triangle, rectangle, étoile, cœur)
+- **Corps humain** (10 parties du corps avec photos)
 
 ### 🎮 Jeu de mémoire interactif
 - Choix de catégorie
@@ -36,26 +36,36 @@ Site web éducatif interactif pour apprendre le français aux enfants de la peti
 - 🔥 Séries de 5 et 10 réponses correctes
 - 🧠 Maître de la mémoire (10 jeux complétés)
 
-### 🎨 Améliorations visuelles
-- Animations plus fluides
-- Effets de confettis
-- Meilleure réactivité mobile
-- Icônes et emojis enrichis
-- Interface plus colorée et engageante
+### 🌐 Images réalistes
+- Photos haute qualité depuis Unsplash
+- Fallback élégant en cas d'échec de chargement
+- Optimisées pour le web (200x200px)
+- Améliore l'apprentissage visuel
+
+### 🎨 Design professionnel
+- Interface entièrement en français (LTR)
+- Police moderne Fredoka adaptée aux enfants
+- Variables CSS pour maintenance facile
+- Architecture modulaire et scalable
+- Animations fluides et engageantes
+- Effets de confettis pour célébrations
+- Dégradés colorés et attractifs
 
 ### ♿ Accessibilité
-- Navigation au clavier
+- Navigation au clavier complète
 - Indicateurs de focus visibles
-- Attributs ARIA
+- Attributs ARIA pour lecteurs d'écran
 - Support des préférences de mouvement réduit
-- Étiquettes descriptives
+- Étiquettes descriptives sur tous les éléments
+- Contrastes optimisés
 
-### 🎯 Améliorations du quiz
+### 🎯 Quiz interactif
 - Mode mixte (toutes catégories)
-- Compteur de questions
-- Indicateur de série
-- Progression automatique
-- Feedback audio amélioré
+- Compteur de questions (1/10)
+- Indicateur de série de réussites
+- Progression automatique après bonne réponse
+- Feedback audio en français
+- Animations visuelles pour réponses
 
 ## 📁 Structure du projet
 
@@ -67,18 +77,36 @@ vocapic/
 └── README.md          # Ce fichier
 ```
 
+## 🏗️ Architecture technique
+
+### Structure modulaire en classes ES6
+- **AppState** : Gestion centralisée de l'état
+- **UI** : Interface utilisateur et affichage
+- **Vocabulary** : Gestion du vocabulaire
+- **Quiz** : Logique des quiz
+- **Memory** : Jeu de mémoire
+- **Speech** : Synthèse vocale française
+- **Effects** : Effets visuels (confettis, célébrations)
+
+### Design patterns utilisés
+- Singleton pour la gestion d'état
+- Classes statiques pour modules utilitaires
+- Event-driven architecture
+- LocalStorage pour persistance
+
 ## 🚀 Comment utiliser
 
-1. Ouvrir `index.html` dans un navigateur web moderne
-2. Choisir une section :
-   - **الرئيسية** (Accueil) : Sélectionner une catégorie
-   - **المفردات** (Vocabulaire) : Apprendre les mots
-   - **اختبار** (Quiz) : Tester ses connaissances
-   - **لعبة الذاكرة** (Jeu de mémoire) : Jouer au memory
-   - **إحصائياتي** (Statistiques) : Voir sa progression
+1. Ouvrir `index.html` dans un navigateur web moderne (Chrome/Edge recommandé)
+2. Naviguer entre les sections :
+   - **Accueil** : Sélectionner une catégorie d'apprentissage
+   - **Vocabulaire** : Apprendre les mots avec audio
+   - **Quiz** : Tester ses connaissances
+   - **Mémoire** : Jouer au jeu de mémoire
+   - **Progrès** : Consulter statistiques et badges
 
-3. Cliquer sur les cartes pour entendre la prononciation
+3. Cliquer sur les cartes pour entendre la prononciation française
 4. Répondre aux quiz pour gagner des points et débloquer des badges
+5. Les progrès sont sauvegardés automatiquement dans le navigateur
 
 ## 🎓 Fonctionnalités pédagogiques
 
@@ -123,15 +151,29 @@ Le site s'adapte automatiquement aux différentes tailles d'écran :
 - Tablette (768px)
 - Mobile (480px)
 
+## ✅ Améliorations de la version 2.0
+
+- ✅ Images réalistes depuis Unsplash
+- ✅ Interface 100% en français (LTR)
+- ✅ Architecture modulaire en classes ES6
+- ✅ Nombres réduits à 0-5 (adapté petite section)
+- ✅ Formes simplifiées (6 formes essentielles)
+- ✅ Variables CSS pour maintenabilité
+- ✅ Police Fredoka moderne et ludique
+- ✅ Accessibilité WCAG améliorée
+- ✅ Responsive design optimisé
+
 ## 🎯 Améliorations futures possibles
 
 - [ ] Mode hors ligne (PWA)
-- [ ] Plus de catégories (saisons, météo, émotions)
-- [ ] Mini-jeux supplémentaires
-- [ ] Mode multijoueur
-- [ ] Enregistrement de la voix de l'enfant
-- [ ] Certificats à imprimer
-- [ ] Thèmes personnalisables
+- [ ] Plus de catégories (saisons, météo, émotions, vêtements)
+- [ ] Mini-jeux supplémentaires (jeu des sons, associations)
+- [ ] Mode multijoueur local
+- [ ] Enregistrement et comparaison de la voix
+- [ ] Certificats d'accomplissement à imprimer
+- [ ] Thèmes personnalisables (jour/nuit)
+- [ ] Support multilingue (anglais, arabe, espagnol)
+- [ ] Tableau de bord pour parents/éducateurs
 
 ## 📄 Licence
 

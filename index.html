@@ -1,242 +1,311 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="fr" dir="ltr">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>تعلم الفرنسية للأطفال - Learn French for Kids</title>
-    <meta name="description" content="موقع تعليمي تفاعلي لتعلم اللغة الفرنسية للأطفال - Interactive learning website for kids to learn French">
+    <title>Apprendre le Français - Maternelle</title>
+    <meta name="description" content="Plateforme éducative interactive pour l'apprentissage du français en maternelle">
+    <meta name="keywords" content="français, maternelle, éducation, apprentissage, enfants">
     <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 </head>
 <body>
     <div class="stars"></div>
 
     <div class="container">
-        <header>
-            <h1>🌟 تعلم الفرنسية مع المرح 🌟</h1>
+        <header class="main-header">
+            <div class="header-content">
+                <h1 class="main-title">
+                    <span class="title-icon">🎓</span>
+                    Apprendre le Français
+                    <span class="title-icon">📚</span>
+                </h1>
+                <p class="subtitle">Plateforme éducative pour la maternelle</p>
+            </div>
             <div class="user-stats">
-                <div class="stat-item">
+                <div class="stat-item" title="Score total">
                     <span class="stat-icon">🏆</span>
-                    <span class="stat-value" id="total-score">0</span>
+                    <div class="stat-info">
+                        <span class="stat-value" id="total-score">0</span>
+                        <span class="stat-label">Points</span>
+                    </div>
                 </div>
-                <div class="stat-item">
+                <div class="stat-item" title="Badges débloqués">
                     <span class="stat-icon">⭐</span>
-                    <span class="stat-value" id="total-badges">0</span>
+                    <div class="stat-info">
+                        <span class="stat-value" id="total-badges">0</span>
+                        <span class="stat-label">Badges</span>
+                    </div>
                 </div>
             </div>
         </header>
 
-        <nav class="navigation">
-            <button class="nav-btn active" onclick="showSection('home')" aria-label="الرئيسية">
+        <nav class="navigation" role="navigation" aria-label="Menu principal">
+            <button class="nav-btn active" onclick="showSection('home')" aria-label="Accueil">
                 <span class="nav-icon">🏠</span>
-                <span class="nav-text">الرئيسية</span>
+                <span class="nav-text">Accueil</span>
             </button>
-            <button class="nav-btn" onclick="showSection('vocabulary')" aria-label="المفردات">
+            <button class="nav-btn" onclick="showSection('vocabulary')" aria-label="Vocabulaire">
                 <span class="nav-icon">📚</span>
-                <span class="nav-text">المفردات</span>
+                <span class="nav-text">Vocabulaire</span>
             </button>
-            <button class="nav-btn" onclick="showSection('quiz')" aria-label="اختبار">
+            <button class="nav-btn" onclick="showSection('quiz')" aria-label="Quiz">
                 <span class="nav-icon">🎯</span>
-                <span class="nav-text">اختبار</span>
+                <span class="nav-text">Quiz</span>
             </button>
-            <button class="nav-btn" onclick="showSection('memory')" aria-label="لعبة الذاكرة">
+            <button class="nav-btn" onclick="showSection('memory')" aria-label="Jeu de mémoire">
                 <span class="nav-icon">🎮</span>
-                <span class="nav-text">لعبة الذاكرة</span>
+                <span class="nav-text">Mémoire</span>
             </button>
-            <button class="nav-btn" onclick="showSection('stats')" aria-label="الإحصائيات">
+            <button class="nav-btn" onclick="showSection('stats')" aria-label="Statistiques">
                 <span class="nav-icon">📊</span>
-                <span class="nav-text">إحصائياتي</span>
+                <span class="nav-text">Progrès</span>
             </button>
         </nav>
 
-        <div class="content-area">
+        <main class="content-area">
             <!-- Home Section -->
-            <div id="home-section" class="section">
-                <h2 class="section-title">مرحبًا في عالم اللغة الفرنسية! 🎉</h2>
-                <p class="welcome-text">اختر فئة لبدء التعلم</p>
+            <section id="home-section" class="section">
+                <h2 class="section-title">Bienvenue dans l'univers du français ! 🎉</h2>
+                <p class="welcome-text">Choisis une catégorie pour commencer ton apprentissage</p>
                 <div class="category-grid">
-                    <div class="category-card" onclick="showVocabularyCategory('letters')" tabindex="0" role="button">
-                        <div class="icon">🔤</div>
-                        <h3>الحروف</h3>
-                        <p>تعلم الأبجدية الفرنسية</p>
-                        <div class="category-progress" id="progress-letters"></div>
-                    </div>
-                    <div class="category-card" onclick="showVocabularyCategory('numbers')" tabindex="0" role="button">
-                        <div class="icon">🔢</div>
-                        <h3>الأرقام</h3>
-                        <p>تعلم الأرقام 0-10</p>
-                        <div class="category-progress" id="progress-numbers"></div>
-                    </div>
-                    <div class="category-card" onclick="showVocabularyCategory('colors')" tabindex="0" role="button">
-                        <div class="icon">🎨</div>
-                        <h3>الألوان</h3>
-                        <p>اكتشف عالم الألوان</p>
-                        <div class="category-progress" id="progress-colors"></div>
-                    </div>
-                    <div class="category-card" onclick="showVocabularyCategory('fruits')" tabindex="0" role="button">
-                        <div class="icon">🍎</div>
-                        <h3>الفواكه</h3>
-                        <p>تعلم أسماء الفواكه</p>
-                        <div class="category-progress" id="progress-fruits"></div>
-                    </div>
-                    <div class="category-card" onclick="showVocabularyCategory('vegetables')" tabindex="0" role="button">
-                        <div class="icon">🥕</div>
-                        <h3>الخضر</h3>
-                        <p>تعلم أسماء الخضروات</p>
-                        <div class="category-progress" id="progress-vegetables"></div>
-                    </div>
-                    <div class="category-card" onclick="showVocabularyCategory('animals')" tabindex="0" role="button">
-                        <div class="icon">🐶</div>
-                        <h3>الحيوانات</h3>
-                        <p>تعرف على الحيوانات</p>
-                        <div class="category-progress" id="progress-animals"></div>
-                    </div>
-                    <div class="category-card" onclick="showVocabularyCategory('shapes')" tabindex="0" role="button">
-                        <div class="icon">⭐</div>
-                        <h3>الأشكال</h3>
-                        <p>تعلم الأشكال الهندسية</p>
-                        <div class="category-progress" id="progress-shapes"></div>
-                    </div>
-                    <div class="category-card" onclick="showVocabularyCategory('body')" tabindex="0" role="button">
-                        <div class="icon">👋</div>
-                        <h3>أجزاء الجسم</h3>
-                        <p>تعلم أجزاء جسم الإنسان</p>
-                        <div class="category-progress" id="progress-body"></div>
-                    </div>
+                    <article class="category-card" onclick="showVocabularyCategory('letters')" tabindex="0" role="button" aria-label="Apprendre l'alphabet">
+                        <div class="card-icon">🔤</div>
+                        <h3 class="card-title">Alphabet</h3>
+                        <p class="card-description">26 lettres à découvrir</p>
+                        <div class="category-progress" id="progress-letters" aria-label="Progression alphabet"></div>
+                    </article>
+                    <article class="category-card" onclick="showVocabularyCategory('numbers')" tabindex="0" role="button" aria-label="Apprendre les nombres">
+                        <div class="card-icon">🔢</div>
+                        <h3 class="card-title">Nombres</h3>
+                        <p class="card-description">Compter de 0 à 5</p>
+                        <div class="category-progress" id="progress-numbers" aria-label="Progression nombres"></div>
+                    </article>
+                    <article class="category-card" onclick="showVocabularyCategory('colors')" tabindex="0" role="button" aria-label="Apprendre les couleurs">
+                        <div class="card-icon">🎨</div>
+                        <h3 class="card-title">Couleurs</h3>
+                        <p class="card-description">Un monde coloré</p>
+                        <div class="category-progress" id="progress-colors" aria-label="Progression couleurs"></div>
+                    </article>
+                    <article class="category-card" onclick="showVocabularyCategory('fruits')" tabindex="0" role="button" aria-label="Apprendre les fruits">
+                        <div class="card-icon">🍎</div>
+                        <h3 class="card-title">Fruits</h3>
+                        <p class="card-description">Délicieux et sains</p>
+                        <div class="category-progress" id="progress-fruits" aria-label="Progression fruits"></div>
+                    </article>
+                    <article class="category-card" onclick="showVocabularyCategory('vegetables')" tabindex="0" role="button" aria-label="Apprendre les légumes">
+                        <div class="card-icon">🥕</div>
+                        <h3 class="card-title">Légumes</h3>
+                        <p class="card-description">Bons pour la santé</p>
+                        <div class="category-progress" id="progress-vegetables" aria-label="Progression légumes"></div>
+                    </article>
+                    <article class="category-card" onclick="showVocabularyCategory('animals')" tabindex="0" role="button" aria-label="Apprendre les animaux">
+                        <div class="card-icon">🐶</div>
+                        <h3 class="card-title">Animaux</h3>
+                        <p class="card-description">Nos amis les bêtes</p>
+                        <div class="category-progress" id="progress-animals" aria-label="Progression animaux"></div>
+                    </article>
+                    <article class="category-card" onclick="showVocabularyCategory('shapes')" tabindex="0" role="button" aria-label="Apprendre les formes">
+                        <div class="card-icon">⭐</div>
+                        <h3 class="card-title">Formes</h3>
+                        <p class="card-description">Géométrie ludique</p>
+                        <div class="category-progress" id="progress-shapes" aria-label="Progression formes"></div>
+                    </article>
+                    <article class="category-card" onclick="showVocabularyCategory('body')" tabindex="0" role="button" aria-label="Apprendre le corps humain">
+                        <div class="card-icon">👋</div>
+                        <h3 class="card-title">Corps humain</h3>
+                        <p class="card-description">Découvre ton corps</p>
+                        <div class="category-progress" id="progress-body" aria-label="Progression corps"></div>
+                    </article>
                 </div>
-            </div>
+            </section>
 
             <!-- Vocabulary Section -->
-            <div id="vocabulary-section" class="section hidden">
-                <button class="back-btn" onclick="showSection('home')" aria-label="رجوع">← رجوع</button>
-                <h2 class="section-title" id="vocabulary-title">المفردات</h2>
+            <section id="vocabulary-section" class="section hidden">
+                <button class="back-btn" onclick="showSection('home')" aria-label="Retour à l'accueil">
+                    ← Retour
+                </button>
+                <h2 class="section-title" id="vocabulary-title">Vocabulaire</h2>
                 <div class="vocab-controls">
-                    <button class="control-btn" onclick="playAllVocabulary()" aria-label="تشغيل الكل">
-                        🔊 تشغيل الكل
+                    <button class="control-btn" onclick="playAllVocabulary()" aria-label="Jouer tout le vocabulaire">
+                        <span class="btn-icon">🔊</span>
+                        <span>Tout écouter</span>
                     </button>
                 </div>
                 <div id="vocabulary-content" class="vocabulary-grid"></div>
-            </div>
+            </section>
 
             <!-- Quiz Section -->
-            <div id="quiz-section" class="section hidden">
+            <section id="quiz-section" class="section hidden">
                 <div class="quiz-container">
-                    <h2 class="section-title">اختبر معلوماتك! 🎯</h2>
+                    <h2 class="section-title">Teste tes connaissances ! 🎯</h2>
 
                     <div class="quiz-selector">
-                        <h3 style="color: #333; margin-bottom: 15px;">اختر نوع الاختبار:</h3>
+                        <h3 class="selector-title">Choisis une catégorie :</h3>
                         <div class="quiz-type-grid">
-                            <button class="quiz-type-btn active" onclick="selectQuizType('letters')">🔤 الحروف</button>
-                            <button class="quiz-type-btn" onclick="selectQuizType('numbers')">🔢 الأرقام</button>
-                            <button class="quiz-type-btn" onclick="selectQuizType('colors')">🎨 الألوان</button>
-                            <button class="quiz-type-btn" onclick="selectQuizType('fruits')">🍎 الفواكه</button>
-                            <button class="quiz-type-btn" onclick="selectQuizType('vegetables')">🥕 الخضر</button>
-                            <button class="quiz-type-btn" onclick="selectQuizType('animals')">🐶 الحيوانات</button>
-                            <button class="quiz-type-btn" onclick="selectQuizType('shapes')">⭐ الأشكال</button>
-                            <button class="quiz-type-btn" onclick="selectQuizType('body')">👋 الجسم</button>
-                            <button class="quiz-type-btn" onclick="selectQuizType('mixed')">🎲 مختلط</button>
+                            <button class="quiz-type-btn active" onclick="selectQuizType('letters')" aria-label="Quiz alphabet">
+                                <span>🔤</span> Alphabet
+                            </button>
+                            <button class="quiz-type-btn" onclick="selectQuizType('numbers')" aria-label="Quiz nombres">
+                                <span>🔢</span> Nombres
+                            </button>
+                            <button class="quiz-type-btn" onclick="selectQuizType('colors')" aria-label="Quiz couleurs">
+                                <span>🎨</span> Couleurs
+                            </button>
+                            <button class="quiz-type-btn" onclick="selectQuizType('fruits')" aria-label="Quiz fruits">
+                                <span>🍎</span> Fruits
+                            </button>
+                            <button class="quiz-type-btn" onclick="selectQuizType('vegetables')" aria-label="Quiz légumes">
+                                <span>🥕</span> Légumes
+                            </button>
+                            <button class="quiz-type-btn" onclick="selectQuizType('animals')" aria-label="Quiz animaux">
+                                <span>🐶</span> Animaux
+                            </button>
+                            <button class="quiz-type-btn" onclick="selectQuizType('shapes')" aria-label="Quiz formes">
+                                <span>⭐</span> Formes
+                            </button>
+                            <button class="quiz-type-btn" onclick="selectQuizType('body')" aria-label="Quiz corps">
+                                <span>👋</span> Corps
+                            </button>
+                            <button class="quiz-type-btn" onclick="selectQuizType('mixed')" aria-label="Quiz mixte">
+                                <span>🎲</span> Mixte
+                            </button>
                         </div>
                     </div>
 
                     <div class="quiz-stats">
-                        <div class="score">النقاط: <span id="score">0</span></div>
-                        <div class="streak">سلسلة: <span id="streak">0</span> 🔥</div>
-                        <div class="question-counter">السؤال: <span id="question-num">1</span>/<span id="total-questions">10</span></div>
+                        <div class="score" aria-live="polite">
+                            <span class="label">Score :</span>
+                            <span class="value" id="score">0</span>
+                        </div>
+                        <div class="streak" aria-live="polite">
+                            <span class="label">Série :</span>
+                            <span class="value" id="streak">0</span>
+                            <span class="emoji">🔥</span>
+                        </div>
+                        <div class="question-counter" aria-live="polite">
+                            <span class="label">Question :</span>
+                            <span class="value"><span id="question-num">1</span>/<span id="total-questions">10</span></span>
+                        </div>
                     </div>
 
-                    <div class="quiz-hint">💡 الانتقال تلقائي للسؤال التالي بعد الإجابة الصحيحة</div>
+                    <div class="quiz-hint">
+                        💡 Progression automatique après une bonne réponse
+                    </div>
 
                     <div class="quiz-question" id="quiz-question">
-                        <span>اضغط على زر الصوت لسماع السؤال</span>
-                        <button class="speak-btn" onclick="speakQuestion()" aria-label="تشغيل الصوت">🔊</button>
+                        <span>Clique sur le bouton pour écouter la question</span>
+                        <button class="speak-btn" onclick="speakQuestion()" aria-label="Écouter la question">
+                            🔊
+                        </button>
                     </div>
 
-                    <div class="quiz-options" id="quiz-options"></div>
+                    <div class="quiz-options" id="quiz-options" role="group" aria-label="Options de réponse"></div>
 
                     <div class="quiz-controls">
-                        <button class="control-btn" onclick="nextQuestion()">السؤال التالي →</button>
-                        <button class="control-btn secondary" onclick="resetQuiz()">إعادة تشغيل</button>
+                        <button class="control-btn" onclick="nextQuestion()">
+                            Question suivante →
+                        </button>
+                        <button class="control-btn secondary" onclick="resetQuiz()">
+                            Recommencer
+                        </button>
                     </div>
                 </div>
-            </div>
+            </section>
 
             <!-- Memory Game Section -->
-            <div id="memory-section" class="section hidden">
-                <h2 class="section-title">لعبة الذاكرة 🎮</h2>
+            <section id="memory-section" class="section hidden">
+                <h2 class="section-title">Jeu de mémoire 🎮</h2>
 
                 <div class="memory-selector">
-                    <h3 style="color: #333; margin-bottom: 15px;">اختر الفئة:</h3>
-                    <select id="memory-category" class="category-select" onchange="startMemoryGame()">
-                        <option value="colors">🎨 الألوان</option>
-                        <option value="fruits">🍎 الفواكه</option>
-                        <option value="vegetables">🥕 الخضر</option>
-                        <option value="animals">🐶 الحيوانات</option>
-                        <option value="shapes">⭐ الأشكال</option>
-                        <option value="numbers">🔢 الأرقام</option>
+                    <h3 class="selector-title">Choisis une catégorie :</h3>
+                    <select id="memory-category" class="category-select" onchange="startMemoryGame()" aria-label="Sélection catégorie mémoire">
+                        <option value="colors">🎨 Couleurs</option>
+                        <option value="fruits">🍎 Fruits</option>
+                        <option value="vegetables">🥕 Légumes</option>
+                        <option value="animals">🐶 Animaux</option>
+                        <option value="shapes">⭐ Formes</option>
+                        <option value="numbers">🔢 Nombres</option>
                     </select>
                 </div>
 
                 <div class="memory-stats">
-                    <div class="memory-score">المحاولات: <span id="memory-moves">0</span></div>
-                    <div class="memory-pairs">الأزواج: <span id="memory-pairs-found">0</span>/<span id="memory-total-pairs">0</span></div>
-                    <div class="memory-time">الوقت: <span id="memory-time">0:00</span></div>
+                    <div class="memory-score">
+                        <span class="label">Coups :</span>
+                        <span class="value" id="memory-moves">0</span>
+                    </div>
+                    <div class="memory-pairs">
+                        <span class="label">Paires :</span>
+                        <span class="value"><span id="memory-pairs-found">0</span>/<span id="memory-total-pairs">0</span></span>
+                    </div>
+                    <div class="memory-time">
+                        <span class="label">Temps :</span>
+                        <span class="value" id="memory-time">0:00</span>
+                    </div>
                 </div>
 
-                <div id="memory-grid" class="memory-grid"></div>
+                <div id="memory-grid" class="memory-grid" role="grid" aria-label="Grille de jeu mémoire"></div>
 
                 <div class="memory-controls">
-                    <button class="control-btn" onclick="startMemoryGame()">بدء لعبة جديدة</button>
+                    <button class="control-btn" onclick="startMemoryGame()">
+                        Nouvelle partie
+                    </button>
                 </div>
-            </div>
+            </section>
 
             <!-- Statistics Section -->
-            <div id="stats-section" class="section hidden">
-                <h2 class="section-title">إحصائياتي 📊</h2>
+            <section id="stats-section" class="section hidden">
+                <h2 class="section-title">Mes progrès 📊</h2>
 
                 <div class="stats-summary">
-                    <div class="stat-card">
+                    <article class="stat-card">
                         <div class="stat-card-icon">🏆</div>
                         <div class="stat-card-value" id="stat-total-score">0</div>
-                        <div class="stat-card-label">مجموع النقاط</div>
-                    </div>
-                    <div class="stat-card">
+                        <div class="stat-card-label">Points totaux</div>
+                    </article>
+                    <article class="stat-card">
                         <div class="stat-card-icon">✅</div>
                         <div class="stat-card-value" id="stat-correct-answers">0</div>
-                        <div class="stat-card-label">إجابات صحيحة</div>
-                    </div>
-                    <div class="stat-card">
+                        <div class="stat-card-label">Bonnes réponses</div>
+                    </article>
+                    <article class="stat-card">
                         <div class="stat-card-icon">🔥</div>
                         <div class="stat-card-value" id="stat-best-streak">0</div>
-                        <div class="stat-card-label">أفضل سلسلة</div>
-                    </div>
-                    <div class="stat-card">
+                        <div class="stat-card-label">Meilleure série</div>
+                    </article>
+                    <article class="stat-card">
                         <div class="stat-card-icon">🎮</div>
                         <div class="stat-card-value" id="stat-games-played">0</div>
-                        <div class="stat-card-label">عدد الألعاب</div>
-                    </div>
+                        <div class="stat-card-label">Parties jouées</div>
+                    </article>
                 </div>
 
                 <div class="badges-section">
-                    <h3 class="subsection-title">الشارات المكتسبة 🏅</h3>
+                    <h3 class="subsection-title">Badges obtenus 🏅</h3>
                     <div id="badges-container" class="badges-grid"></div>
                 </div>
 
                 <div class="category-stats">
-                    <h3 class="subsection-title">التقدم حسب الفئة</h3>
+                    <h3 class="subsection-title">Progression par catégorie</h3>
                     <div id="category-progress-bars" class="progress-bars"></div>
                 </div>
 
                 <div class="stats-controls">
-                    <button class="control-btn secondary" onclick="resetAllProgress()">إعادة تعيين الإحصائيات</button>
+                    <button class="control-btn secondary" onclick="resetAllProgress()">
+                        Réinitialiser les statistiques
+                    </button>
                 </div>
-            </div>
-        </div>
+            </section>
+        </main>
     </div>
 
     <!-- Celebration Container -->
-    <div id="celebration-container"></div>
+    <div id="celebration-container" aria-hidden="true"></div>
 
     <!-- Confetti Canvas -->
-    <canvas id="confetti-canvas"></canvas>
+    <canvas id="confetti-canvas" aria-hidden="true"></canvas>
 
     <script src="app.js"></script>
 </body>

@@ -1,317 +1,496 @@
+// =====================================================
+// PLATEFORME ÉDUCATIVE - APPRENTISSAGE DU FRANÇAIS
+// Architecture modulaire et professionnelle
+// =====================================================
+
+'use strict';
+
 // =====================
-// DATA DEFINITIONS
+// CONFIGURATION
+// =====================
+
+const CONFIG = {
+    storage: {
+        key: 'french_learning_progress',
+        version: '2.0'
+    },
+    quiz: {
+        defaultQuestions: 10,
+        pointsPerCorrectAnswer: 10,
+        autoProgressDelay: 1800
+    },
+    memory: {
+        pairsCount: 8,
+        flipBackDelay: 1000
+    },
+    speech: {
+        lang: 'fr-FR',
+        rate: 0.8
+    }
+};
+
+// =====================
+// DONNÉES DE VOCABULAIRE
 // =====================
 
 const vocabularyData = {
     letters: [
-        { french: 'A', arabic: 'أ', letter: 'A' },
-        { french: 'B', arabic: 'ب', letter: 'B' },
-        { french: 'C', arabic: 'س', letter: 'C' },
-        { french: 'D', arabic: 'د', letter: 'D' },
-        { french: 'E', arabic: 'إ', letter: 'E' },
-        { french: 'F', arabic: 'ف', letter: 'F' },
-        { french: 'G', arabic: 'ج', letter: 'G' },
-        { french: 'H', arabic: 'هـ', letter: 'H' },
-        { french: 'I', arabic: 'ي', letter: 'I' },
-        { french: 'J', arabic: 'ج', letter: 'J' },
-        { french: 'K', arabic: 'ك', letter: 'K' },
-        { french: 'L', arabic: 'ل', letter: 'L' },
-        { french: 'M', arabic: 'م', letter: 'M' },
-        { french: 'N', arabic: 'ن', letter: 'N' },
-        { french: 'O', arabic: 'و', letter: 'O' },
-        { french: 'P', arabic: 'ب', letter: 'P' },
-        { french: 'Q', arabic: 'ك', letter: 'Q' },
-        { french: 'R', arabic: 'ر', letter: 'R' },
-        { french: 'S', arabic: 'س', letter: 'S' },
-        { french: 'T', arabic: 'ت', letter: 'T' },
-        { french: 'U', arabic: 'و', letter: 'U' },
-        { french: 'V', arabic: 'ف', letter: 'V' },
-        { french: 'W', arabic: 'و', letter: 'W' },
-        { french: 'X', arabic: 'إكس', letter: 'X' },
-        { french: 'Y', arabic: 'ي', letter: 'Y' },
-        { french: 'Z', arabic: 'ز', letter: 'Z' }
+        { id: 'letter-a', name: 'A', letter: 'A' },
+        { id: 'letter-b', name: 'B', letter: 'B' },
+        { id: 'letter-c', name: 'C', letter: 'C' },
+        { id: 'letter-d', name: 'D', letter: 'D' },
+        { id: 'letter-e', name: 'E', letter: 'E' },
+        { id: 'letter-f', name: 'F', letter: 'F' },
+        { id: 'letter-g', name: 'G', letter: 'G' },
+        { id: 'letter-h', name: 'H', letter: 'H' },
+        { id: 'letter-i', name: 'I', letter: 'I' },
+        { id: 'letter-j', name: 'J', letter: 'J' },
+        { id: 'letter-k', name: 'K', letter: 'K' },
+        { id: 'letter-l', name: 'L', letter: 'L' },
+        { id: 'letter-m', name: 'M', letter: 'M' },
+        { id: 'letter-n', name: 'N', letter: 'N' },
+        { id: 'letter-o', name: 'O', letter: 'O' },
+        { id: 'letter-p', name: 'P', letter: 'P' },
+        { id: 'letter-q', name: 'Q', letter: 'Q' },
+        { id: 'letter-r', name: 'R', letter: 'R' },
+        { id: 'letter-s', name: 'S', letter: 'S' },
+        { id: 'letter-t', name: 'T', letter: 'T' },
+        { id: 'letter-u', name: 'U', letter: 'U' },
+        { id: 'letter-v', name: 'V', letter: 'V' },
+        { id: 'letter-w', name: 'W', letter: 'W' },
+        { id: 'letter-x', name: 'X', letter: 'X' },
+        { id: 'letter-y', name: 'Y', letter: 'Y' },
+        { id: 'letter-z', name: 'Z', letter: 'Z' }
     ],
     numbers: [
-        { french: 'Zéro', arabic: 'صفر', number: '0' },
-        { french: 'Un', arabic: 'واحد', number: '1' },
-        { french: 'Deux', arabic: 'اثنان', number: '2' },
-        { french: 'Trois', arabic: 'ثلاثة', number: '3' },
-        { french: 'Quatre', arabic: 'أربعة', number: '4' },
-        { french: 'Cinq', arabic: 'خمسة', number: '5' },
-        { french: 'Six', arabic: 'ستة', number: '6' },
-        { french: 'Sept', arabic: 'سبعة', number: '7' },
-        { french: 'Huit', arabic: 'ثمانية', number: '8' },
-        { french: 'Neuf', arabic: 'تسعة', number: '9' },
-        { french: 'Dix', arabic: 'عشرة', number: '10' }
+        { id: 'num-0', name: 'Zéro', number: '0', image: 'https://images.unsplash.com/photo-1611432579699-484f7990b127?w=200&h=200&fit=crop' },
+        { id: 'num-1', name: 'Un', number: '1', image: 'https://images.unsplash.com/photo-1464375117522-1311d6a5b81f?w=200&h=200&fit=crop' },
+        { id: 'num-2', name: 'Deux', number: '2', image: 'https://images.unsplash.com/photo-1516450137517-162bfbeb8dba?w=200&h=200&fit=crop' },
+        { id: 'num-3', name: 'Trois', number: '3', image: 'https://images.unsplash.com/photo-1519682337058-a94d519337bc?w=200&h=200&fit=crop' },
+        { id: 'num-4', name: 'Quatre', number: '4', image: 'https://images.unsplash.com/photo-1501004318641-b39e6451bec6?w=200&h=200&fit=crop' },
+        { id: 'num-5', name: 'Cinq', number: '5', image: 'https://images.unsplash.com/photo-1485081669829-bacb8c7bb1f3?w=200&h=200&fit=crop' }
     ],
     colors: [
-        { french: 'Rouge', arabic: 'أحمر', color: '#DC143C' },
-        { french: 'Jaune', arabic: 'أصفر', color: '#FFD700' },
-        { french: 'Bleu', arabic: 'أزرق', color: '#1E90FF' },
-        { french: 'Vert', arabic: 'أخضر', color: '#32CD32' },
-        { french: 'Orange', arabic: 'برتقالي', color: '#FF8C00' },
-        { french: 'Violet', arabic: 'بنفسجي', color: '#8A2BE2' },
-        { french: 'Rose', arabic: 'وردي', color: '#FF69B4' },
-        { french: 'Marron', arabic: 'بني', color: '#8B4513' },
-        { french: 'Noir', arabic: 'أسود', color: '#2F2F2F' },
-        { french: 'Blanc', arabic: 'أبيض', color: '#F8F8FF' },
-        { french: 'Gris', arabic: 'رمادي', color: '#808080' }
+        { id: 'color-red', name: 'Rouge', color: '#DC143C', image: 'https://images.unsplash.com/photo-1525351326368-efbb5cb6814d?w=200&h=200&fit=crop' },
+        { id: 'color-yellow', name: 'Jaune', color: '#FFD700', image: 'https://images.unsplash.com/photo-1470058869958-2a77ade41c02?w=200&h=200&fit=crop' },
+        { id: 'color-blue', name: 'Bleu', color: '#1E90FF', image: 'https://images.unsplash.com/photo-1464816492080-e950a5918c11?w=200&h=200&fit=crop' },
+        { id: 'color-green', name: 'Vert', color: '#32CD32', image: 'https://images.unsplash.com/photo-1509021436665-8f07dbf5bf1d?w=200&h=200&fit=crop' },
+        { id: 'color-orange', name: 'Orange', color: '#FF8C00', image: 'https://images.unsplash.com/photo-1547514701-42782101795e?w=200&h=200&fit=crop' },
+        { id: 'color-purple', name: 'Violet', color: '#8A2BE2', image: 'https://images.unsplash.com/photo-1557672172-298e090bd0f1?w=200&h=200&fit=crop' },
+        { id: 'color-pink', name: 'Rose', color: '#FF69B4', image: 'https://images.unsplash.com/photo-1518709268805-4e9042af9f23?w=200&h=200&fit=crop' },
+        { id: 'color-brown', name: 'Marron', color: '#8B4513', image: 'https://images.unsplash.com/photo-1511406361295-0a1ff814c0ce?w=200&h=200&fit=crop' },
+        { id: 'color-black', name: 'Noir', color: '#2F2F2F', image: 'https://images.unsplash.com/photo-1472289065668-ce650ac443d2?w=200&h=200&fit=crop' },
+        { id: 'color-white', name: 'Blanc', color: '#F8F8FF', image: 'https://images.unsplash.com/photo-1524678606370-a47ad25cb82a?w=200&h=200&fit=crop' },
+        { id: 'color-gray', name: 'Gris', color: '#808080', image: 'https://images.unsplash.com/photo-1534447677768-be436bb09401?w=200&h=200&fit=crop' }
     ],
     fruits: [
-        { french: 'Pomme', arabic: 'تفاحة', emoji: '🍎' },
-        { french: 'Banane', arabic: 'موزة', emoji: '🍌' },
-        { french: 'Orange', arabic: 'برتقالة', emoji: '🍊' },
-        { french: 'Fraise', arabic: 'فراولة', emoji: '🍓' },
-        { french: 'Raisin', arabic: 'عنب', emoji: '🍇' },
-        { french: 'Cerise', arabic: 'كرز', emoji: '🍒' },
-        { french: 'Ananas', arabic: 'أناناس', emoji: '🍍' },
-        { french: 'Pêche', arabic: 'خوخ', emoji: '🍑' },
-        { french: 'Poire', arabic: 'إجاص', emoji: '🍐' },
-        { french: 'Pastèque', arabic: 'بطيخ', emoji: '🍉' }
+        { id: 'fruit-apple', name: 'Pomme', image: 'https://images.unsplash.com/photo-1568702846914-96b305d2aaeb?w=200&h=200&fit=crop' },
+        { id: 'fruit-banana', name: 'Banane', image: 'https://images.unsplash.com/photo-1571771894821-ce9b6c11b08e?w=200&h=200&fit=crop' },
+        { id: 'fruit-orange', name: 'Orange', image: 'https://images.unsplash.com/photo-1547514701-42782101795e?w=200&h=200&fit=crop' },
+        { id: 'fruit-strawberry', name: 'Fraise', image: 'https://images.unsplash.com/photo-1464965911861-746a04b4bca6?w=200&h=200&fit=crop' },
+        { id: 'fruit-grapes', name: 'Raisin', image: 'https://images.unsplash.com/photo-1599819177318-aaabb8986e2e?w=200&h=200&fit=crop' },
+        { id: 'fruit-cherry', name: 'Cerise', image: 'https://images.unsplash.com/photo-1528821128474-27f963b062bf?w=200&h=200&fit=crop' },
+        { id: 'fruit-pineapple', name: 'Ananas', image: 'https://images.unsplash.com/photo-1550258987-190a2d41a8ba?w=200&h=200&fit=crop' },
+        { id: 'fruit-peach', name: 'Pêche', image: 'https://images.unsplash.com/photo-1629828874514-944d8c5032f6?w=200&h=200&fit=crop' },
+        { id: 'fruit-pear', name: 'Poire', image: 'https://images.unsplash.com/photo-1568471371-f0c1d8c8e3ce?w=200&h=200&fit=crop' },
+        { id: 'fruit-watermelon', name: 'Pastèque', image: 'https://images.unsplash.com/photo-1587049352846-4a222e784acc?w=200&h=200&fit=crop' }
     ],
     vegetables: [
-        { french: 'Carotte', arabic: 'جزر', emoji: '🥕' },
-        { french: 'Tomate', arabic: 'طماطم', emoji: '🍅' },
-        { french: 'Concombre', arabic: 'خيار', emoji: '🥒' },
-        { french: 'Laitue', arabic: 'خس', emoji: '🥬' },
-        { french: 'Oignon', arabic: 'بصل', emoji: '🧅' },
-        { french: 'Poivron', arabic: 'فلفل حلو', emoji: '🌶️' },
-        { french: 'Pomme de terre', arabic: 'بطاطا', emoji: '🥔' },
-        { french: 'Brocoli', arabic: 'بروكلي', emoji: '🥦' },
-        { french: 'Maïs', arabic: 'ذرة', emoji: '🌽' },
-        { french: 'Aubergine', arabic: 'باذنجان', emoji: '🍆' }
+        { id: 'veg-carrot', name: 'Carotte', image: 'https://images.unsplash.com/photo-1598170845058-32b9d6a5da37?w=200&h=200&fit=crop' },
+        { id: 'veg-tomato', name: 'Tomate', image: 'https://images.unsplash.com/photo-1546094096-0df4bcaaa337?w=200&h=200&fit=crop' },
+        { id: 'veg-cucumber', name: 'Concombre', image: 'https://images.unsplash.com/photo-1604977042946-1eecc30f269e?w=200&h=200&fit=crop' },
+        { id: 'veg-lettuce', name: 'Laitue', image: 'https://images.unsplash.com/photo-1622206151226-18ca2c9ab4a1?w=200&h=200&fit=crop' },
+        { id: 'veg-onion', name: 'Oignon', image: 'https://images.unsplash.com/photo-1618512496248-a07fe83aa8cb?w=200&h=200&fit=crop' },
+        { id: 'veg-pepper', name: 'Poivron', image: 'https://images.unsplash.com/photo-1563565375-f3fdfdbefa83?w=200&h=200&fit=crop' },
+        { id: 'veg-potato', name: 'Pomme de terre', image: 'https://images.unsplash.com/photo-1518977676601-b53f82aba655?w=200&h=200&fit=crop' },
+        { id: 'veg-broccoli', name: 'Brocoli', image: 'https://images.unsplash.com/photo-1459411621453-7b03977f4bfc?w=200&h=200&fit=crop' },
+        { id: 'veg-corn', name: 'Maïs', image: 'https://images.unsplash.com/photo-1551754655-cd27e38d2076?w=200&h=200&fit=crop' },
+        { id: 'veg-eggplant', name: 'Aubergine', image: 'https://images.unsplash.com/photo-1659261200833-ec993c00e38c?w=200&h=200&fit=crop' }
     ],
     animals: [
-        { french: 'Chat', arabic: 'قط', emoji: '🐱' },
-        { french: 'Chien', arabic: 'كلب', emoji: '🐶' },
-        { french: 'Oiseau', arabic: 'طائر', emoji: '🐦' },
-        { french: 'Poisson', arabic: 'سمكة', emoji: '🐟' },
-        { french: 'Lapin', arabic: 'أرنب', emoji: '🐰' },
-        { french: 'Éléphant', arabic: 'فيل', emoji: '🐘' },
-        { french: 'Lion', arabic: 'أسد', emoji: '🦁' },
-        { french: 'Vache', arabic: 'بقرة', emoji: '🐄' },
-        { french: 'Cheval', arabic: 'حصان', emoji: '🐴' },
-        { french: 'Papillon', arabic: 'فراشة', emoji: '🦋' }
+        { id: 'animal-cat', name: 'Chat', image: 'https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?w=200&h=200&fit=crop' },
+        { id: 'animal-dog', name: 'Chien', image: 'https://images.unsplash.com/photo-1543466835-00a7907e9de1?w=200&h=200&fit=crop' },
+        { id: 'animal-bird', name: 'Oiseau', image: 'https://images.unsplash.com/photo-1552728089-57bdde30beb3?w=200&h=200&fit=crop' },
+        { id: 'animal-fish', name: 'Poisson', image: 'https://images.unsplash.com/photo-1535591273668-578e31182c4f?w=200&h=200&fit=crop' },
+        { id: 'animal-rabbit', name: 'Lapin', image: 'https://images.unsplash.com/photo-1585110396000-c9ffd4e4b308?w=200&h=200&fit=crop' },
+        { id: 'animal-elephant', name: 'Éléphant', image: 'https://images.unsplash.com/photo-1564760055775-d63b17a55c44?w=200&h=200&fit=crop' },
+        { id: 'animal-lion', name: 'Lion', image: 'https://images.unsplash.com/photo-1546182990-dffeafbe841d?w=200&h=200&fit=crop' },
+        { id: 'animal-cow', name: 'Vache', image: 'https://images.unsplash.com/photo-1516467508483-a7212febe31a?w=200&h=200&fit=crop' },
+        { id: 'animal-horse', name: 'Cheval', image: 'https://images.unsplash.com/photo-1553284965-83fd3e82fa5a?w=200&h=200&fit=crop' },
+        { id: 'animal-butterfly', name: 'Papillon', image: 'https://images.unsplash.com/photo-1526336024174-e58f5cdd8e13?w=200&h=200&fit=crop' }
     ],
     shapes: [
-        { french: 'Cercle', arabic: 'دائرة', shape: 'circle', color: '#FF6B6B' },
-        { french: 'Carré', arabic: 'مربع', shape: 'square', color: '#4ECDC4' },
-        { french: 'Triangle', arabic: 'مثلث', shape: 'triangle', color: '#45B7D1' },
-        { french: 'Rectangle', arabic: 'مستطيل', shape: 'rectangle', color: '#FFA07A' },
-        { french: 'Étoile', arabic: 'نجمة', shape: 'star', color: '#FFD93D' },
-        { french: 'Cœur', arabic: 'قلب', shape: 'heart', color: '#FF6B9D' },
-        { french: 'Pentagone', arabic: 'خماسي', shape: 'pentagon', color: '#95E1D3' },
-        { french: 'Hexagone', arabic: 'سداسي', shape: 'hexagon', color: '#C7CEEA' }
+        { id: 'shape-circle', name: 'Cercle', shape: 'circle', color: '#FF6B6B' },
+        { id: 'shape-square', name: 'Carré', shape: 'square', color: '#4ECDC4' },
+        { id: 'shape-triangle', name: 'Triangle', shape: 'triangle', color: '#45B7D1' },
+        { id: 'shape-rectangle', name: 'Rectangle', shape: 'rectangle', color: '#FFA07A' },
+        { id: 'shape-star', name: 'Étoile', shape: 'star', color: '#FFD93D' },
+        { id: 'shape-heart', name: 'Cœur', shape: 'heart', color: '#FF6B9D' }
     ],
     body: [
-        { french: 'Tête', arabic: 'رأس', emoji: '👤' },
-        { french: 'Main', arabic: 'يد', emoji: '✋' },
-        { french: 'Pied', arabic: 'قدم', emoji: '🦶' },
-        { french: 'Œil', arabic: 'عين', emoji: '👁️' },
-        { french: 'Oreille', arabic: 'أذن', emoji: '👂' },
-        { french: 'Nez', arabic: 'أنف', emoji: '👃' },
-        { french: 'Bouche', arabic: 'فم', emoji: '👄' },
-        { french: 'Bras', arabic: 'ذراع', emoji: '💪' },
-        { french: 'Jambe', arabic: 'ساق', emoji: '🦵' },
-        { french: 'Doigt', arabic: 'إصبع', emoji: '👆' }
+        { id: 'body-head', name: 'Tête', image: 'https://images.unsplash.com/photo-1503104834685-7205e8607eb9?w=200&h=200&fit=crop' },
+        { id: 'body-hand', name: 'Main', image: 'https://images.unsplash.com/photo-1591035897819-f4bdf739f446?w=200&h=200&fit=crop' },
+        { id: 'body-foot', name: 'Pied', image: 'https://images.unsplash.com/photo-1577982787983-e07c6730f2d5?w=200&h=200&fit=crop' },
+        { id: 'body-eye', name: 'Œil', image: 'https://images.unsplash.com/photo-1571513722275-4b41940f54b8?w=200&h=200&fit=crop' },
+        { id: 'body-ear', name: 'Oreille', image: 'https://images.unsplash.com/photo-1616628188550-808682f3926d?w=200&h=200&fit=crop' },
+        { id: 'body-nose', name: 'Nez', image: 'https://images.unsplash.com/photo-1531747118685-ca8fa6e08806?w=200&h=200&fit=crop' },
+        { id: 'body-mouth', name: 'Bouche', image: 'https://images.unsplash.com/photo-1606811841689-23dfddce3e95?w=200&h=200&fit=crop' },
+        { id: 'body-arm', name: 'Bras', image: 'https://images.unsplash.com/photo-1530268729831-4b0b9e170218?w=200&h=200&fit=crop' },
+        { id: 'body-leg', name: 'Jambe', image: 'https://images.unsplash.com/photo-1434682881908-b43d0467b798?w=200&h=200&fit=crop' },
+        { id: 'body-finger', name: 'Doigt', image: 'https://images.unsplash.com/photo-1556565681-97d7e204e9fe?w=200&h=200&fit=crop' }
     ]
 };
 
-// Badge definitions
+// =====================
+// DÉFINITION DES BADGES
+// =====================
+
 const badges = [
-    { id: 'first-word', name: 'أول كلمة', description: 'تعلم أول كلمة', icon: '🌟', requirement: 1 },
-    { id: 'vocabulary-10', name: 'متعلم', description: 'تعلم 10 كلمات', icon: '📚', requirement: 10 },
-    { id: 'vocabulary-50', name: 'متقدم', description: 'تعلم 50 كلمة', icon: '🎓', requirement: 50 },
-    { id: 'vocabulary-100', name: 'خبير', description: 'تعلم 100 كلمة', icon: '🏆', requirement: 100 },
-    { id: 'score-100', name: 'مبتدئ', description: 'احصل على 100 نقطة', icon: '⭐', requirement: 100 },
-    { id: 'score-500', name: 'محترف', description: 'احصل على 500 نقطة', icon: '💎', requirement: 500 },
-    { id: 'score-1000', name: 'أسطورة', description: 'احصل على 1000 نقطة', icon: '👑', requirement: 1000 },
-    { id: 'streak-5', name: 'سلسلة 5', description: '5 إجابات صحيحة متتالية', icon: '🔥', requirement: 5 },
-    { id: 'streak-10', name: 'سلسلة 10', description: '10 إجابات صحيحة متتالية', icon: '🔥🔥', requirement: 10 },
-    { id: 'memory-master', name: 'بطل الذاكرة', description: 'أكمل 10 ألعاب ذاكرة', icon: '🧠', requirement: 10 }
+    { id: 'first-word', name: 'Premier pas', description: 'Premier mot appris', icon: '🌟', requirement: 1, type: 'words' },
+    { id: 'vocabulary-10', name: 'Apprenti', description: '10 mots appris', icon: '📚', requirement: 10, type: 'words' },
+    { id: 'vocabulary-50', name: 'Studieux', description: '50 mots appris', icon: '🎓', requirement: 50, type: 'words' },
+    { id: 'vocabulary-100', name: 'Expert', description: '100 mots appris', icon: '🏆', requirement: 100, type: 'words' },
+    { id: 'score-100', name: 'Débutant', description: '100 points obtenus', icon: '⭐', requirement: 100, type: 'score' },
+    { id: 'score-500', name: 'Champion', description: '500 points obtenus', icon: '💎', requirement: 500, type: 'score' },
+    { id: 'score-1000', name: 'Légende', description: '1000 points obtenus', icon: '👑', requirement: 1000, type: 'score' },
+    { id: 'streak-5', name: 'Série de 5', description: '5 bonnes réponses d\'affilée', icon: '🔥', requirement: 5, type: 'streak' },
+    { id: 'streak-10', name: 'Série de 10', description: '10 bonnes réponses d\'affilée', icon: '🔥🔥', requirement: 10, type: 'streak' },
+    { id: 'memory-master', name: 'Maître mémoire', description: '10 parties de mémoire gagnées', icon: '🧠', requirement: 10, type: 'memory' }
 ];
 
 // =====================
-// STATE MANAGEMENT
+// GESTION DE L'ÉTAT
 // =====================
 
-let currentCategory = 'letters';
-let score = 0;
-let currentQuizData = [];
-let currentQuestionIndex = 0;
-let currentQuizType = 'letters';
-let currentQuestion = null;
-let streak = 0;
-let bestStreak = 0;
+class AppState {
+    constructor() {
+        this.currentCategory = 'letters';
+        this.currentQuizType = 'letters';
+        this.currentQuizData = [];
+        this.currentQuestion = null;
+        this.currentQuestionIndex = 0;
+        this.score = 0;
+        this.streak = 0;
 
-// Memory game state
-let memoryCards = [];
-let flippedCards = [];
-let matchedPairs = 0;
-let memoryMoves = 0;
-let memoryTimer = null;
-let memorySeconds = 0;
-let memoryCategory = 'colors';
+        // Memory game state
+        this.memoryCards = [];
+        this.flippedCards = [];
+        this.matchedPairs = 0;
+        this.memoryMoves = 0;
+        this.memoryTimer = null;
+        this.memorySeconds = 0;
+        this.memoryCategory = 'colors';
 
-// User progress (stored in localStorage)
-let userProgress = {
-    totalScore: 0,
-    correctAnswers: 0,
-    gamesPlayed: 0,
-    bestStreak: 0,
-    wordsLearned: new Set(),
-    categoryProgress: {},
-    unlockedBadges: [],
-    memoryGamesCompleted: 0
-};
-
-// =====================
-// INITIALIZATION
-// =====================
-
-document.addEventListener('DOMContentLoaded', () => {
-    initializeApp();
-});
-
-function initializeApp() {
-    createStars();
-    loadUserProgress();
-    updateHeaderStats();
-    updateCategoryProgress();
-
-    // Initialize quiz if on quiz section
-    if (!document.getElementById('quiz-section').classList.contains('hidden')) {
-        startQuiz();
+        // User progress
+        this.userProgress = this.loadProgress();
     }
-}
 
-// Create animated stars background
-function createStars() {
-    const starsContainer = document.querySelector('.stars');
-    for (let i = 0; i < 50; i++) {
-        const star = document.createElement('div');
-        star.className = 'star';
-        star.style.left = Math.random() * 100 + '%';
-        star.style.top = Math.random() * 100 + '%';
-        star.style.animationDelay = Math.random() * 3 + 's';
-        starsContainer.appendChild(star);
+    loadProgress() {
+        try {
+            const saved = localStorage.getItem(CONFIG.storage.key);
+            if (saved) {
+                const parsed = JSON.parse(saved);
+                return {
+                    ...parsed,
+                    wordsLearned: new Set(parsed.wordsLearned || [])
+                };
+            }
+        } catch (error) {
+            console.error('Erreur lors du chargement de la progression:', error);
+        }
+
+        return this.getDefaultProgress();
     }
-}
 
-// =====================
-// LOCAL STORAGE MANAGEMENT
-// =====================
-
-function loadUserProgress() {
-    const saved = localStorage.getItem('frenchLearningProgress');
-    if (saved) {
-        const parsed = JSON.parse(saved);
-        userProgress = {
-            ...parsed,
-            wordsLearned: new Set(parsed.wordsLearned || [])
+    getDefaultProgress() {
+        const progress = {
+            version: CONFIG.storage.version,
+            totalScore: 0,
+            correctAnswers: 0,
+            gamesPlayed: 0,
+            bestStreak: 0,
+            wordsLearned: new Set(),
+            categoryProgress: {},
+            unlockedBadges: [],
+            memoryGamesCompleted: 0
         };
-    }
 
-    // Initialize category progress if not exists
-    Object.keys(vocabularyData).forEach(category => {
-        if (!userProgress.categoryProgress[category]) {
-            userProgress.categoryProgress[category] = {
+        // Initialize category progress
+        Object.keys(vocabularyData).forEach(category => {
+            progress.categoryProgress[category] = {
                 learned: 0,
                 total: vocabularyData[category].length
             };
+        });
+
+        return progress;
+    }
+
+    saveProgress() {
+        try {
+            const toSave = {
+                ...this.userProgress,
+                wordsLearned: Array.from(this.userProgress.wordsLearned)
+            };
+            localStorage.setItem(CONFIG.storage.key, JSON.stringify(toSave));
+            this.updateHeaderStats();
+            this.checkAndUnlockBadges();
+        } catch (error) {
+            console.error('Erreur lors de la sauvegarde de la progression:', error);
         }
-    });
-}
+    }
 
-function saveUserProgress() {
-    const toSave = {
-        ...userProgress,
-        wordsLearned: Array.from(userProgress.wordsLearned)
-    };
-    localStorage.setItem('frenchLearningProgress', JSON.stringify(toSave));
-    updateHeaderStats();
-    checkAndUnlockBadges();
-}
+    updateHeaderStats() {
+        const scoreEl = document.getElementById('total-score');
+        const badgesEl = document.getElementById('total-badges');
 
-function updateHeaderStats() {
-    document.getElementById('total-score').textContent = userProgress.totalScore;
-    document.getElementById('total-badges').textContent = userProgress.unlockedBadges.length;
-}
+        if (scoreEl) scoreEl.textContent = this.userProgress.totalScore;
+        if (badgesEl) badgesEl.textContent = this.userProgress.unlockedBadges.length;
+    }
 
-// =====================
-// NAVIGATION
-// =====================
+    checkAndUnlockBadges() {
+        badges.forEach(badge => {
+            if (this.userProgress.unlockedBadges.includes(badge.id)) return;
 
-function showSection(section) {
-    document.querySelectorAll('.section').forEach(s => s.classList.add('hidden'));
-    document.querySelectorAll('.nav-btn').forEach(btn => btn.classList.remove('active'));
+            let shouldUnlock = false;
 
-    const sectionElement = document.getElementById(section + '-section');
-    sectionElement.classList.remove('hidden');
+            switch (badge.type) {
+                case 'words':
+                    shouldUnlock = this.userProgress.wordsLearned.size >= badge.requirement;
+                    break;
+                case 'score':
+                    shouldUnlock = this.userProgress.totalScore >= badge.requirement;
+                    break;
+                case 'streak':
+                    shouldUnlock = this.userProgress.bestStreak >= badge.requirement;
+                    break;
+                case 'memory':
+                    shouldUnlock = this.userProgress.memoryGamesCompleted >= badge.requirement;
+                    break;
+            }
 
-    // Find and activate the clicked button
-    const buttons = document.querySelectorAll('.nav-btn');
-    buttons.forEach(btn => {
-        if (btn.textContent.includes(getSectionName(section))) {
-            btn.classList.add('active');
+            if (shouldUnlock) {
+                this.userProgress.unlockedBadges.push(badge.id);
+                this.showBadgeUnlocked(badge);
+            }
+        });
+
+        this.saveProgress();
+    }
+
+    showBadgeUnlocked(badge) {
+        Effects.createConfetti();
+        setTimeout(() => {
+            alert(`🎉 Félicitations ! Nouveau badge débloqué :\n${badge.icon} ${badge.name}\n${badge.description}`);
+        }, 500);
+    }
+
+    reset() {
+        if (confirm('Êtes-vous sûr de vouloir réinitialiser toutes les statistiques ? Cette action est irréversible.')) {
+            localStorage.removeItem(CONFIG.storage.key);
+            this.userProgress = this.getDefaultProgress();
+            this.saveProgress();
+            alert('Statistiques réinitialisées avec succès !');
+            if (document.getElementById('stats-section').classList.contains('hidden') === false) {
+                UI.updateStatsPage();
+            }
         }
-    });
-
-    if (section === 'quiz') {
-        startQuiz();
-    } else if (section === 'memory') {
-        startMemoryGame();
-    } else if (section === 'stats') {
-        updateStatsPage();
-    } else if (section === 'home') {
-        updateCategoryProgress();
     }
 }
 
-function getSectionName(section) {
-    const names = {
-        'home': 'الرئيسية',
-        'vocabulary': 'المفردات',
-        'quiz': 'اختبار',
-        'memory': 'الذاكرة',
-        'stats': 'إحصائياتي'
-    };
-    return names[section] || section;
+// =====================
+// GESTION DE L'INTERFACE UTILISATEUR
+// =====================
+
+class UI {
+    static init() {
+        this.createStars();
+        state.updateHeaderStats();
+        this.updateCategoryProgress();
+    }
+
+    static createStars() {
+        const starsContainer = document.querySelector('.stars');
+        if (!starsContainer) return;
+
+        for (let i = 0; i < 50; i++) {
+            const star = document.createElement('div');
+            star.className = 'star';
+            star.style.left = Math.random() * 100 + '%';
+            star.style.top = Math.random() * 100 + '%';
+            star.style.animationDelay = Math.random() * 3 + 's';
+            starsContainer.appendChild(star);
+        }
+    }
+
+    static showSection(section) {
+        // Hide all sections
+        document.querySelectorAll('.section').forEach(s => s.classList.add('hidden'));
+
+        // Remove active state from all nav buttons
+        document.querySelectorAll('.nav-btn').forEach(btn => btn.classList.remove('active'));
+
+        // Show selected section
+        const sectionEl = document.getElementById(`${section}-section`);
+        if (sectionEl) {
+            sectionEl.classList.remove('hidden');
+        }
+
+        // Activate corresponding nav button
+        const navButtons = Array.from(document.querySelectorAll('.nav-btn'));
+        const sectionNames = { home: 'Accueil', vocabulary: 'Vocabulaire', quiz: 'Quiz', memory: 'Mémoire', stats: 'Progrès' };
+        const targetName = sectionNames[section];
+
+        navButtons.forEach(btn => {
+            if (btn.textContent.includes(targetName)) {
+                btn.classList.add('active');
+            }
+        });
+
+        // Initialize section-specific functionality
+        if (section === 'quiz') {
+            Quiz.start();
+        } else if (section === 'memory') {
+            Memory.start();
+        } else if (section === 'stats') {
+            this.updateStatsPage();
+        } else if (section === 'home') {
+            this.updateCategoryProgress();
+        }
+    }
+
+    static updateCategoryProgress() {
+        Object.keys(vocabularyData).forEach(category => {
+            const learned = Array.from(state.userProgress.wordsLearned).filter(word =>
+                vocabularyData[category].some(item => item.name === word)
+            ).length;
+
+            const total = vocabularyData[category].length;
+            const percentage = Math.round((learned / total) * 100);
+
+            const progressEl = document.getElementById(`progress-${category}`);
+            if (progressEl) {
+                progressEl.style.setProperty('--progress', `${percentage}%`);
+            }
+        });
+    }
+
+    static updateStatsPage() {
+        // Update summary stats
+        document.getElementById('stat-total-score').textContent = state.userProgress.totalScore;
+        document.getElementById('stat-correct-answers').textContent = state.userProgress.correctAnswers;
+        document.getElementById('stat-best-streak').textContent = state.userProgress.bestStreak;
+        document.getElementById('stat-games-played').textContent = state.userProgress.gamesPlayed;
+
+        // Update badges
+        this.renderBadges();
+
+        // Update category progress bars
+        this.updateCategoryProgressBars();
+    }
+
+    static renderBadges() {
+        const container = document.getElementById('badges-container');
+        if (!container) return;
+
+        container.innerHTML = '';
+
+        badges.forEach(badge => {
+            const isUnlocked = state.userProgress.unlockedBadges.includes(badge.id);
+
+            const badgeEl = document.createElement('div');
+            badgeEl.className = 'badge' + (isUnlocked ? '' : ' locked');
+            badgeEl.innerHTML = `
+                <div class="badge-icon">${badge.icon}</div>
+                <div class="badge-name">${badge.name}</div>
+                <div class="badge-description">${badge.description}</div>
+            `;
+            container.appendChild(badgeEl);
+        });
+    }
+
+    static updateCategoryProgressBars() {
+        const container = document.getElementById('category-progress-bars');
+        if (!container) return;
+
+        container.innerHTML = '';
+
+        const categoryNames = {
+            'letters': '🔤 Alphabet',
+            'numbers': '🔢 Nombres',
+            'colors': '🎨 Couleurs',
+            'fruits': '🍎 Fruits',
+            'vegetables': '🥕 Légumes',
+            'animals': '🐶 Animaux',
+            'shapes': '⭐ Formes',
+            'body': '👋 Corps humain'
+        };
+
+        Object.keys(vocabularyData).forEach(category => {
+            const learned = Array.from(state.userProgress.wordsLearned).filter(word =>
+                vocabularyData[category].some(item => item.name === word)
+            ).length;
+
+            const total = vocabularyData[category].length;
+            const percentage = Math.round((learned / total) * 100);
+
+            const progressItem = document.createElement('div');
+            progressItem.className = 'progress-bar-item';
+            progressItem.innerHTML = `
+                <div class="progress-bar-label">
+                    <span>${categoryNames[category]}</span>
+                    <span>${learned}/${total}</span>
+                </div>
+                <div class="progress-bar-container">
+                    <div class="progress-bar-fill" style="width: ${percentage}%">${percentage}%</div>
+                </div>
+            `;
+            container.appendChild(progressItem);
+        });
+    }
 }
 
 // =====================
-// VOCABULARY SECTION
+// GESTION DU VOCABULAIRE
 // =====================
 
-function showVocabularyCategory(category) {
-    currentCategory = category;
-    showSection('vocabulary');
-    document.querySelector('.nav-btn:nth-child(2)').classList.add('active');
+class Vocabulary {
+    static show(category) {
+        state.currentCategory = category;
+        UI.showSection('vocabulary');
 
-    // Update title
-    const categoryNames = {
-        'letters': 'الحروف - L\'Alphabet',
-        'numbers': 'الأرقام - Les Nombres',
-        'colors': 'الألوان - Les Couleurs',
-        'fruits': 'الفواكه - Les Fruits',
-        'vegetables': 'الخضر - Les Légumes',
-        'animals': 'الحيوانات - Les Animaux',
-        'shapes': 'الأشكال - Les Formes',
-        'body': 'أجزاء الجسم - Le Corps'
-    };
+        const categoryTitles = {
+            'letters': 'Alphabet Français',
+            'numbers': 'Les Nombres (0-5)',
+            'colors': 'Les Couleurs',
+            'fruits': 'Les Fruits',
+            'vegetables': 'Les Légumes',
+            'animals': 'Les Animaux',
+            'shapes': 'Les Formes Géométriques',
+            'body': 'Le Corps Humain'
+        };
 
-    document.getElementById('vocabulary-title').textContent = categoryNames[category] || 'المفردات';
+        document.getElementById('vocabulary-title').textContent = categoryTitles[category] || 'Vocabulaire';
 
-    const vocabContent = document.getElementById('vocabulary-content');
-    vocabContent.innerHTML = '';
+        const container = document.getElementById('vocabulary-content');
+        container.innerHTML = '';
 
-    vocabularyData[category].forEach(item => {
+        vocabularyData[category].forEach(item => {
+            const card = this.createVocabCard(item, category);
+            container.appendChild(card);
+        });
+    }
+
+    static createVocabCard(item, category) {
         const card = document.createElement('div');
         card.className = 'vocab-card';
         card.tabIndex = 0;
-        card.onclick = () => playVocabularySound(item, category, card);
+        card.setAttribute('role', 'button');
+        card.setAttribute('aria-label', `Apprendre ${item.name}`);
+
+        card.onclick = () => this.playSound(item, card);
         card.onkeypress = (e) => {
-            if (e.key === 'Enter') playVocabularySound(item, category, card);
+            if (e.key === 'Enter') this.playSound(item, card);
         };
 
         let displayElement = '';
@@ -324,75 +503,62 @@ function showVocabularyCategory(category) {
         } else if (category === 'numbers') {
             displayElement = `<div class="number-display">${item.number}</div>`;
         } else if (category === 'shapes') {
-            displayElement = `<div class="shape-display">${generateShapeSVG(item.shape, item.color)}</div>`;
-        } else if (['fruits', 'vegetables', 'animals', 'body'].includes(category)) {
-            displayElement = `<div class="emoji-display">${item.emoji}</div>`;
+            displayElement = `<div class="shape-display">${this.generateShapeSVG(item.shape, item.color)}</div>`;
+        } else if (item.image) {
+            displayElement = `<div class="image-display"><img src="${item.image}" alt="${item.name}" loading="lazy" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22100%22 height=%22100%22%3E%3Crect fill=%22%23ddd%22 width=%22100%22 height=%22100%22/%3E%3Ctext x=%2250%25%22 y=%2250%25%22 text-anchor=%22middle%22 dy=%22.3em%22 fill=%22%23999%22%3E${item.name}%3C/text%3E%3C/svg%3E'"/></div>`;
         }
 
         card.innerHTML = `
             ${displayElement}
-            <div class="word">${item.french}</div>
-            <div class="translation">${item.arabic}</div>
+            <div class="word">${item.name}</div>
         `;
-        vocabContent.appendChild(card);
-    });
-}
 
-function generateShapeSVG(shape, color) {
-    const svgs = {
-        circle: `<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="40" fill="${color}"/></svg>`,
-        square: `<svg viewBox="0 0 100 100"><rect x="15" y="15" width="70" height="70" fill="${color}"/></svg>`,
-        triangle: `<svg viewBox="0 0 100 100"><polygon points="50,15 15,85 85,85" fill="${color}"/></svg>`,
-        rectangle: `<svg viewBox="0 0 100 100"><rect x="10" y="25" width="80" height="50" fill="${color}"/></svg>`,
-        star: `<svg viewBox="0 0 100 100"><polygon points="50,10 61,40 95,40 68,60 79,90 50,70 21,90 32,60 5,40 39,40" fill="${color}"/></svg>`,
-        heart: `<svg viewBox="0 0 100 100"><path d="M50,90 C50,90 10,65 10,40 C10,25 20,15 30,15 C40,15 50,25 50,25 C50,25 60,15 70,15 C80,15 90,25 90,40 C90,65 50,90 50,90 Z" fill="${color}"/></svg>`,
-        pentagon: `<svg viewBox="0 0 100 100"><polygon points="50,10 90,40 75,85 25,85 10,40" fill="${color}"/></svg>`,
-        hexagon: `<svg viewBox="0 0 100 100"><polygon points="50,5 90,27.5 90,72.5 50,95 10,72.5 10,27.5" fill="${color}"/></svg>`
-    };
-    return svgs[shape] || svgs.circle;
-}
-
-function playVocabularySound(item, category, card) {
-    card.classList.add('flipped');
-
-    if ('speechSynthesis' in window) {
-        speechSynthesis.cancel();
-        const utterance = new SpeechSynthesisUtterance(item.french.toLowerCase());
-        utterance.lang = 'fr-FR';
-        utterance.rate = 0.8;
-        speechSynthesis.speak(utterance);
+        return card;
     }
 
-    setTimeout(() => {
-        card.classList.remove('flipped');
-    }, 600);
+    static generateShapeSVG(shape, color) {
+        const svgs = {
+            circle: `<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="40" fill="${color}"/></svg>`,
+            square: `<svg viewBox="0 0 100 100"><rect x="15" y="15" width="70" height="70" fill="${color}"/></svg>`,
+            triangle: `<svg viewBox="0 0 100 100"><polygon points="50,15 15,85 85,85" fill="${color}"/></svg>`,
+            rectangle: `<svg viewBox="0 0 100 100"><rect x="10" y="25" width="80" height="50" fill="${color}"/></svg>`,
+            star: `<svg viewBox="0 0 100 100"><polygon points="50,10 61,40 95,40 68,60 79,90 50,70 21,90 32,60 5,40 39,40" fill="${color}"/></svg>`,
+            heart: `<svg viewBox="0 0 100 100"><path d="M50,90 C50,90 10,65 10,40 C10,25 20,15 30,15 C40,15 50,25 50,25 C50,25 60,15 70,15 C80,15 90,25 90,40 C90,65 50,90 50,90 Z" fill="${color}"/></svg>`
+        };
+        return svgs[shape] || svgs.circle;
+    }
 
-    // Track learned word
-    userProgress.wordsLearned.add(item.french);
-    saveUserProgress();
+    static playSound(item, card) {
+        card.classList.add('flipped');
 
-    createCelebration();
-}
+        Speech.speak(item.name.toLowerCase());
 
-function playAllVocabulary() {
-    if ('speechSynthesis' in window && vocabularyData[currentCategory]) {
-        speechSynthesis.cancel();
+        setTimeout(() => {
+            card.classList.remove('flipped');
+        }, 600);
 
+        // Track learned word
+        state.userProgress.wordsLearned.add(item.name);
+        state.saveProgress();
+
+        Effects.createCelebration();
+    }
+
+    static playAll() {
+        if (!vocabularyData[state.currentCategory]) return;
+
+        Speech.cancel();
+        const items = vocabularyData[state.currentCategory];
         let index = 0;
-        const items = vocabularyData[currentCategory];
 
         function speakNext() {
             if (index < items.length) {
-                const utterance = new SpeechSynthesisUtterance(items[index].french.toLowerCase());
-                utterance.lang = 'fr-FR';
-                utterance.rate = 0.8;
-                utterance.onend = () => {
+                Speech.speak(items[index].name.toLowerCase(), () => {
                     setTimeout(() => {
                         index++;
                         speakNext();
                     }, 1000);
-                };
-                speechSynthesis.speak(utterance);
+                });
             }
         }
 
@@ -401,622 +567,475 @@ function playAllVocabulary() {
 }
 
 // =====================
-// QUIZ SECTION
+// GESTION DU QUIZ
 // =====================
 
-function selectQuizType(type) {
-    currentQuizType = type;
-    document.querySelectorAll('.quiz-type-btn').forEach(btn => btn.classList.remove('active'));
-    event.target.classList.add('active');
-    startQuiz();
-}
+class Quiz {
+    static start() {
+        state.score = 0;
+        state.streak = 0;
+        state.currentQuestionIndex = 0;
+        this.updateScore();
+        this.updateStreak();
 
-function startQuiz() {
-    score = 0;
-    streak = 0;
-    currentQuestionIndex = 0;
-    updateScore();
-    updateStreak();
+        state.currentQuizData = [];
 
-    currentQuizData = [];
-
-    if (currentQuizType === 'mixed') {
-        Object.keys(vocabularyData).forEach(category => {
-            vocabularyData[category].forEach(item => {
-                currentQuizData.push({
-                    ...item,
-                    category: category
+        if (state.currentQuizType === 'mixed') {
+            Object.keys(vocabularyData).forEach(category => {
+                vocabularyData[category].forEach(item => {
+                    state.currentQuizData.push({ ...item, category });
                 });
             });
-        });
-    } else {
-        vocabularyData[currentQuizType].forEach(item => {
-            currentQuizData.push({
-                ...item,
-                category: currentQuizType
+        } else {
+            vocabularyData[state.currentQuizType].forEach(item => {
+                state.currentQuizData.push({ ...item, category: state.currentQuizType });
             });
-        });
-    }
-
-    currentQuizData = shuffleArray(currentQuizData);
-
-    // Update question counter
-    document.getElementById('total-questions').textContent = Math.min(currentQuizData.length, 10);
-
-    showQuestion();
-}
-
-function showQuestion() {
-    if (currentQuestionIndex >= currentQuizData.length) {
-        currentQuestionIndex = 0;
-        currentQuizData = shuffleArray(currentQuizData);
-    }
-
-    currentQuestion = currentQuizData[currentQuestionIndex];
-
-    // Update question counter
-    document.getElementById('question-num').textContent = (currentQuestionIndex % 10) + 1;
-
-    // Generate French question based on category
-    let questionText = getQuestionText(currentQuestion);
-
-    document.getElementById('quiz-question').innerHTML = `
-        <span>${questionText}</span>
-        <button class="speak-btn" onclick="speakQuestion()" aria-label="تشغيل الصوت">🔊</button>
-    `;
-
-    const optionsContainer = document.getElementById('quiz-options');
-    optionsContainer.innerHTML = '';
-
-    const options = generateQuizOptions(currentQuestion, currentQuestion.category);
-
-    options.forEach((option, index) => {
-        const button = document.createElement('button');
-        button.className = 'quiz-option';
-        button.onclick = () => checkAnswer(option, currentQuestion, button);
-
-        let displayContent = getDisplayContent(option);
-
-        button.innerHTML = `${displayContent}<div style="font-size: 0.9em; color: #333; font-weight: bold;">${option.arabic}</div>`;
-        button.setAttribute('data-option-index', index);
-        optionsContainer.appendChild(button);
-    });
-
-    // Auto-play question
-    setTimeout(() => {
-        speakQuestion();
-    }, 500);
-}
-
-function getQuestionText(question) {
-    const templates = {
-        colors: `Où est la couleur ${question.french.toLowerCase()}?`,
-        letters: `Où est la lettre ${question.french}?`,
-        numbers: `Où est le nombre ${question.french.toLowerCase()}?`,
-        fruits: `Où est le fruit ${question.french.toLowerCase()}?`,
-        vegetables: `Où est le légume ${question.french.toLowerCase()}?`,
-        animals: `Où est l'animal ${question.french.toLowerCase()}?`,
-        shapes: `Où est la forme ${question.french.toLowerCase()}?`,
-        body: `Où est ${question.french.toLowerCase()}?`
-    };
-
-    return templates[question.category] || `Où est ${question.french.toLowerCase()}?`;
-}
-
-function getDisplayContent(option) {
-    let displayContent = '';
-
-    if (option.category === 'colors') {
-        const borderColor = ['#F8F8FF', '#FFD700'].includes(option.color) ? '#999' : 'transparent';
-        displayContent = `<div class="color-circle" style="background: ${option.color}; border-color: ${borderColor}; width: 60px; height: 60px; margin-bottom: 10px;"></div>`;
-    } else if (option.category === 'letters') {
-        displayContent = `<div class="letter-display" style="width: 60px; height: 60px; font-size: 1.5em; margin-bottom: 10px;">${option.letter}</div>`;
-    } else if (option.category === 'numbers') {
-        displayContent = `<div class="number-display" style="width: 60px; height: 60px; font-size: 1.5em; margin-bottom: 10px;">${option.number}</div>`;
-    } else if (option.category === 'shapes') {
-        displayContent = `<div class="shape-display" style="width: 60px; height: 60px; margin-bottom: 10px;">${generateShapeSVG(option.shape, option.color)}</div>`;
-    } else if (['fruits', 'vegetables', 'animals', 'body'].includes(option.category)) {
-        displayContent = `<div style="font-size: 3em; margin-bottom: 10px;">${option.emoji}</div>`;
-    }
-
-    return displayContent;
-}
-
-function generateQuizOptions(correctItem, category) {
-    const options = [{...correctItem, category: category}];
-    let allItems = [];
-
-    if (currentQuizType === 'mixed') {
-        Object.keys(vocabularyData).forEach(cat => {
-            vocabularyData[cat].forEach(item => {
-                allItems.push({...item, category: cat});
-            });
-        });
-    } else {
-        vocabularyData[category].forEach(item => {
-            allItems.push({...item, category: category});
-        });
-    }
-
-    allItems = allItems.filter(item => item.french !== correctItem.french);
-
-    while (options.length < 4 && allItems.length > 0) {
-        const randomIndex = Math.floor(Math.random() * allItems.length);
-        const randomItem = allItems[randomIndex];
-        options.push(randomItem);
-        allItems.splice(randomIndex, 1);
-    }
-
-    return shuffleArray(options);
-}
-
-function speakQuestion() {
-    if ('speechSynthesis' in window && currentQuestion) {
-        speechSynthesis.cancel();
-
-        const questionText = getQuestionText(currentQuestion);
-
-        const utterance = new SpeechSynthesisUtterance(questionText);
-        utterance.lang = 'fr-FR';
-        utterance.rate = 0.7;
-        speechSynthesis.speak(utterance);
-    }
-}
-
-function checkAnswer(selected, correct, button) {
-    const options = document.querySelectorAll('.quiz-option');
-    options.forEach(opt => opt.disabled = true);
-
-    if (selected.french === correct.french) {
-        button.classList.add('correct');
-        score += 10;
-        streak++;
-
-        if (streak > bestStreak) {
-            bestStreak = streak;
-            userProgress.bestStreak = bestStreak;
         }
 
-        updateScore();
-        updateStreak();
+        state.currentQuizData = this.shuffleArray(state.currentQuizData);
 
-        // Update progress
-        userProgress.totalScore += 10;
-        userProgress.correctAnswers++;
-        userProgress.wordsLearned.add(correct.french);
-        saveUserProgress();
+        document.getElementById('total-questions').textContent = Math.min(state.currentQuizData.length, CONFIG.quiz.defaultQuestions);
 
-        createCelebration();
-        createConfetti();
+        this.showQuestion();
+    }
 
-        if ('speechSynthesis' in window) {
-            setTimeout(() => {
-                const utterance = new SpeechSynthesisUtterance('Très bien!');
-                utterance.lang = 'fr-FR';
-                speechSynthesis.speak(utterance);
-            }, 300);
+    static showQuestion() {
+        if (state.currentQuestionIndex >= state.currentQuizData.length) {
+            state.currentQuestionIndex = 0;
+            state.currentQuizData = this.shuffleArray(state.currentQuizData);
         }
 
-        // Auto next question
-        setTimeout(() => {
-            nextQuestion();
-        }, 1800);
+        state.currentQuestion = state.currentQuizData[state.currentQuestionIndex];
 
-    } else {
-        button.classList.add('incorrect');
-        streak = 0;
-        updateStreak();
+        document.getElementById('question-num').textContent = (state.currentQuestionIndex % CONFIG.quiz.defaultQuestions) + 1;
 
-        options.forEach(opt => {
-            if (opt.innerHTML.includes(correct.arabic)) {
-                opt.classList.add('correct');
+        const questionText = `Trouve : ${state.currentQuestion.name}`;
+
+        document.getElementById('quiz-question').innerHTML = `
+            <span>${questionText}</span>
+            <button class="speak-btn" onclick="speakQuestion()" aria-label="Écouter la question">🔊</button>
+        `;
+
+        const optionsContainer = document.getElementById('quiz-options');
+        optionsContainer.innerHTML = '';
+
+        const options = this.generateOptions(state.currentQuestion, state.currentQuestion.category);
+
+        options.forEach((option, index) => {
+            const button = document.createElement('button');
+            button.className = 'quiz-option';
+            button.onclick = () => this.checkAnswer(option, state.currentQuestion, button);
+
+            let displayContent = Vocabulary.createVocabCard(option, option.category).querySelector('[class*="display"]').outerHTML;
+
+            button.innerHTML = `${displayContent}<div style="font-size: 0.9em; color: #333; font-weight: bold; margin-top: 8px;">${option.name}</div>`;
+            button.setAttribute('data-option-index', index);
+            optionsContainer.appendChild(button);
+        });
+
+        setTimeout(() => this.speakQuestion(), 500);
+    }
+
+    static generateOptions(correct, category) {
+        const options = [{ ...correct, category }];
+        let allItems = [];
+
+        if (state.currentQuizType === 'mixed') {
+            Object.keys(vocabularyData).forEach(cat => {
+                vocabularyData[cat].forEach(item => {
+                    allItems.push({ ...item, category: cat });
+                });
+            });
+        } else {
+            vocabularyData[category].forEach(item => {
+                allItems.push({ ...item, category });
+            });
+        }
+
+        allItems = allItems.filter(item => item.name !== correct.name);
+
+        while (options.length < 4 && allItems.length > 0) {
+            const randomIndex = Math.floor(Math.random() * allItems.length);
+            options.push(allItems[randomIndex]);
+            allItems.splice(randomIndex, 1);
+        }
+
+        return this.shuffleArray(options);
+    }
+
+    static speakQuestion() {
+        if (state.currentQuestion) {
+            Speech.speak(`Trouve : ${state.currentQuestion.name}`);
+        }
+    }
+
+    static checkAnswer(selected, correct, button) {
+        const options = document.querySelectorAll('.quiz-option');
+        options.forEach(opt => opt.disabled = true);
+
+        if (selected.id === correct.id) {
+            button.classList.add('correct');
+            state.score += CONFIG.quiz.pointsPerCorrectAnswer;
+            state.streak++;
+
+            if (state.streak > state.userProgress.bestStreak) {
+                state.userProgress.bestStreak = state.streak;
             }
-        });
 
-        if ('speechSynthesis' in window) {
-            setTimeout(() => {
-                const utterance = new SpeechSynthesisUtterance('Essaie encore!');
-                utterance.lang = 'fr-FR';
-                speechSynthesis.speak(utterance);
-            }, 300);
+            this.updateScore();
+            this.updateStreak();
+
+            state.userProgress.totalScore += CONFIG.quiz.pointsPerCorrectAnswer;
+            state.userProgress.correctAnswers++;
+            state.userProgress.wordsLearned.add(correct.name);
+            state.saveProgress();
+
+            Effects.createCelebration();
+            Effects.createConfetti();
+
+            Speech.speak('Très bien!');
+
+            setTimeout(() => this.next(), CONFIG.quiz.autoProgressDelay);
+        } else {
+            button.classList.add('incorrect');
+            state.streak = 0;
+            this.updateStreak();
+
+            options.forEach(opt => {
+                if (opt.innerHTML.includes(correct.name)) {
+                    opt.classList.add('correct');
+                }
+            });
+
+            Speech.speak('Essaie encore!');
         }
     }
-}
 
-function nextQuestion() {
-    currentQuestionIndex++;
-    showQuestion();
-}
-
-function resetQuiz() {
-    userProgress.gamesPlayed++;
-    saveUserProgress();
-    startQuiz();
-}
-
-function updateScore() {
-    document.getElementById('score').textContent = score;
-}
-
-function updateStreak() {
-    document.getElementById('streak').textContent = streak;
-}
-
-// =====================
-// MEMORY GAME
-// =====================
-
-function startMemoryGame() {
-    memoryCategory = document.getElementById('memory-category').value;
-    memoryMoves = 0;
-    matchedPairs = 0;
-    memorySeconds = 0;
-    flippedCards = [];
-
-    if (memoryTimer) {
-        clearInterval(memoryTimer);
+    static next() {
+        state.currentQuestionIndex++;
+        this.showQuestion();
     }
 
-    memoryTimer = setInterval(() => {
-        memorySeconds++;
-        updateMemoryTime();
-    }, 1000);
+    static reset() {
+        state.userProgress.gamesPlayed++;
+        state.saveProgress();
+        this.start();
+    }
 
-    updateMemoryStats();
+    static selectType(type) {
+        state.currentQuizType = type;
+        document.querySelectorAll('.quiz-type-btn').forEach(btn => btn.classList.remove('active'));
+        event.target.classList.add('active');
+        this.start();
+    }
 
-    const grid = document.getElementById('memory-grid');
-    grid.innerHTML = '';
+    static updateScore() {
+        document.getElementById('score').textContent = state.score;
+    }
 
-    // Get items for memory game
-    let items = vocabularyData[memoryCategory].slice(0, 8);
+    static updateStreak() {
+        document.getElementById('streak').textContent = state.streak;
+    }
 
-    // Create pairs
-    memoryCards = [];
-    items.forEach((item, index) => {
-        memoryCards.push({ ...item, id: index * 2, category: memoryCategory });
-        memoryCards.push({ ...item, id: index * 2 + 1, category: memoryCategory });
-    });
+    static shuffleArray(array) {
+        const newArray = [...array];
+        for (let i = newArray.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [newArray[i], newArray[j]] = [newArray[j], newArray[i]];
+        }
+        return newArray;
+    }
+}
 
-    memoryCards = shuffleArray(memoryCards);
+// =====================
+// JEU DE MÉMOIRE
+// =====================
 
-    document.getElementById('memory-total-pairs').textContent = items.length;
+class Memory {
+    static start() {
+        state.memoryCategory = document.getElementById('memory-category').value;
+        state.memoryMoves = 0;
+        state.matchedPairs = 0;
+        state.memorySeconds = 0;
+        state.flippedCards = [];
 
-    memoryCards.forEach((card, index) => {
-        const cardElement = document.createElement('div');
-        cardElement.className = 'memory-card';
-        cardElement.dataset.cardId = card.id;
-        cardElement.dataset.itemId = Math.floor(card.id / 2);
+        if (state.memoryTimer) clearInterval(state.memoryTimer);
 
-        let displayContent = getDisplayContent(card);
+        state.memoryTimer = setInterval(() => {
+            state.memorySeconds++;
+            this.updateTime();
+        }, 1000);
 
-        cardElement.innerHTML = `
+        this.updateStats();
+
+        const grid = document.getElementById('memory-grid');
+        grid.innerHTML = '';
+
+        let items = vocabularyData[state.memoryCategory].slice(0, CONFIG.memory.pairsCount);
+
+        state.memoryCards = [];
+        items.forEach((item, index) => {
+            state.memoryCards.push({ ...item, id: index * 2, category: state.memoryCategory });
+            state.memoryCards.push({ ...item, id: index * 2 + 1, category: state.memoryCategory });
+        });
+
+        state.memoryCards = Quiz.shuffleArray(state.memoryCards);
+
+        document.getElementById('memory-total-pairs').textContent = items.length;
+
+        state.memoryCards.forEach((card, index) => {
+            const cardEl = this.createCard(card);
+            grid.appendChild(cardEl);
+        });
+    }
+
+    static createCard(card) {
+        const cardEl = document.createElement('div');
+        cardEl.className = 'memory-card';
+        cardEl.dataset.cardId = card.id;
+        cardEl.dataset.itemId = Math.floor(card.id / 2);
+
+        let displayContent = Vocabulary.createVocabCard(card, card.category).querySelector('[class*="display"]')?.outerHTML || '';
+
+        cardEl.innerHTML = `
             <div class="memory-card-front">?</div>
             <div class="memory-card-back">
                 ${displayContent}
-                <div class="word">${card.french}</div>
+                <div class="word">${card.name}</div>
             </div>
         `;
 
-        cardElement.onclick = () => flipMemoryCard(cardElement, card);
-        grid.appendChild(cardElement);
-    });
-}
-
-function flipMemoryCard(cardElement, card) {
-    if (flippedCards.length >= 2 ||
-        cardElement.classList.contains('flipped') ||
-        cardElement.classList.contains('matched')) {
-        return;
+        cardEl.onclick = () => this.flip(cardEl, card);
+        return cardEl;
     }
 
-    cardElement.classList.add('flipped');
-    flippedCards.push({ element: cardElement, card: card });
-
-    if (flippedCards.length === 2) {
-        memoryMoves++;
-        updateMemoryStats();
-
-        setTimeout(() => {
-            checkMemoryMatch();
-        }, 1000);
-    }
-}
-
-function checkMemoryMatch() {
-    const [first, second] = flippedCards;
-
-    if (Math.floor(first.card.id / 2) === Math.floor(second.card.id / 2)) {
-        // Match!
-        first.element.classList.add('matched');
-        second.element.classList.add('matched');
-        matchedPairs++;
-        updateMemoryStats();
-
-        createCelebration();
-
-        if (matchedPairs === memoryCards.length / 2) {
-            // Game complete!
-            clearInterval(memoryTimer);
-            userProgress.memoryGamesCompleted++;
-            saveUserProgress();
-
-            setTimeout(() => {
-                alert(`🎉 مبروك! أكملت اللعبة في ${memoryMoves} محاولة و ${formatTime(memorySeconds)}!`);
-            }, 500);
+    static flip(cardEl, card) {
+        if (state.flippedCards.length >= 2 ||
+            cardEl.classList.contains('flipped') ||
+            cardEl.classList.contains('matched')) {
+            return;
         }
-    } else {
-        // No match
-        first.element.classList.remove('flipped');
-        second.element.classList.remove('flipped');
+
+        cardEl.classList.add('flipped');
+        state.flippedCards.push({ element: cardEl, card: card });
+
+        if (state.flippedCards.length === 2) {
+            state.memoryMoves++;
+            this.updateStats();
+
+            setTimeout(() => this.checkMatch(), CONFIG.memory.flipBackDelay);
+        }
     }
 
-    flippedCards = [];
-}
+    static checkMatch() {
+        const [first, second] = state.flippedCards;
 
-function updateMemoryStats() {
-    document.getElementById('memory-moves').textContent = memoryMoves;
-    document.getElementById('memory-pairs-found').textContent = matchedPairs;
-}
+        if (Math.floor(first.card.id / 2) === Math.floor(second.card.id / 2)) {
+            first.element.classList.add('matched');
+            second.element.classList.add('matched');
+            state.matchedPairs++;
+            this.updateStats();
 
-function updateMemoryTime() {
-    document.getElementById('memory-time').textContent = formatTime(memorySeconds);
-}
+            Effects.createCelebration();
 
-function formatTime(seconds) {
-    const mins = Math.floor(seconds / 60);
-    const secs = seconds % 60;
-    return `${mins}:${secs.toString().padStart(2, '0')}`;
+            if (state.matchedPairs === state.memoryCards.length / 2) {
+                clearInterval(state.memoryTimer);
+                state.userProgress.memoryGamesCompleted++;
+                state.saveProgress();
+
+                setTimeout(() => {
+                    alert(`🎉 Bravo ! Partie terminée en ${state.memoryMoves} coups et ${this.formatTime(state.memorySeconds)} !`);
+                }, 500);
+            }
+        } else {
+            first.element.classList.remove('flipped');
+            second.element.classList.remove('flipped');
+        }
+
+        state.flippedCards = [];
+    }
+
+    static updateStats() {
+        document.getElementById('memory-moves').textContent = state.memoryMoves;
+        document.getElementById('memory-pairs-found').textContent = state.matchedPairs;
+    }
+
+    static updateTime() {
+        document.getElementById('memory-time').textContent = this.formatTime(state.memorySeconds);
+    }
+
+    static formatTime(seconds) {
+        const mins = Math.floor(seconds / 60);
+        const secs = seconds % 60;
+        return `${mins}:${secs.toString().padStart(2, '0')}`;
+    }
 }
 
 // =====================
-// STATISTICS & BADGES
+// GESTION DE LA PAROLE
 // =====================
 
-function updateStatsPage() {
-    // Update summary stats
-    document.getElementById('stat-total-score').textContent = userProgress.totalScore;
-    document.getElementById('stat-correct-answers').textContent = userProgress.correctAnswers;
-    document.getElementById('stat-best-streak').textContent = userProgress.bestStreak;
-    document.getElementById('stat-games-played').textContent = userProgress.gamesPlayed;
+class Speech {
+    static speak(text, onEnd = null) {
+        if (!('speechSynthesis' in window)) return;
 
-    // Update badges
-    const badgesContainer = document.getElementById('badges-container');
-    badgesContainer.innerHTML = '';
+        this.cancel();
 
-    badges.forEach(badge => {
-        const isUnlocked = userProgress.unlockedBadges.includes(badge.id);
+        const utterance = new SpeechSynthesisUtterance(text);
+        utterance.lang = CONFIG.speech.lang;
+        utterance.rate = CONFIG.speech.rate;
 
-        const badgeElement = document.createElement('div');
-        badgeElement.className = 'badge' + (isUnlocked ? '' : ' locked');
-        badgeElement.innerHTML = `
-            <div class="badge-icon">${badge.icon}</div>
-            <div class="badge-name">${badge.name}</div>
-            <div class="badge-description">${badge.description}</div>
-        `;
-        badgesContainer.appendChild(badgeElement);
-    });
+        if (onEnd) utterance.onend = onEnd;
 
-    // Update category progress bars
-    updateCategoryProgressBars();
-}
+        speechSynthesis.speak(utterance);
+    }
 
-function updateCategoryProgressBars() {
-    const container = document.getElementById('category-progress-bars');
-    container.innerHTML = '';
-
-    const categoryNames = {
-        'letters': '🔤 الحروف',
-        'numbers': '🔢 الأرقام',
-        'colors': '🎨 الألوان',
-        'fruits': '🍎 الفواكه',
-        'vegetables': '🥕 الخضر',
-        'animals': '🐶 الحيوانات',
-        'shapes': '⭐ الأشكال',
-        'body': '👋 الجسم'
-    };
-
-    Object.keys(vocabularyData).forEach(category => {
-        const learned = Array.from(userProgress.wordsLearned).filter(word =>
-            vocabularyData[category].some(item => item.french === word)
-        ).length;
-
-        const total = vocabularyData[category].length;
-        const percentage = Math.round((learned / total) * 100);
-
-        const progressItem = document.createElement('div');
-        progressItem.className = 'progress-bar-item';
-        progressItem.innerHTML = `
-            <div class="progress-bar-label">
-                <span>${categoryNames[category]}</span>
-                <span>${learned}/${total}</span>
-            </div>
-            <div class="progress-bar-container">
-                <div class="progress-bar-fill" style="width: ${percentage}%">${percentage}%</div>
-            </div>
-        `;
-        container.appendChild(progressItem);
-    });
-}
-
-function updateCategoryProgress() {
-    Object.keys(vocabularyData).forEach(category => {
-        const learned = Array.from(userProgress.wordsLearned).filter(word =>
-            vocabularyData[category].some(item => item.french === word)
-        ).length;
-
-        const total = vocabularyData[category].length;
-        const percentage = Math.round((learned / total) * 100);
-
-        const progressElement = document.getElementById(`progress-${category}`);
-        if (progressElement) {
-            progressElement.style.setProperty('--progress', `${percentage}%`);
+    static cancel() {
+        if ('speechSynthesis' in window) {
+            speechSynthesis.cancel();
         }
-    });
+    }
 }
 
-function checkAndUnlockBadges() {
-    badges.forEach(badge => {
-        if (!userProgress.unlockedBadges.includes(badge.id)) {
-            let shouldUnlock = false;
+// =====================
+// EFFETS VISUELS
+// =====================
 
-            if (badge.id === 'first-word') {
-                shouldUnlock = userProgress.wordsLearned.size >= 1;
-            } else if (badge.id.startsWith('vocabulary-')) {
-                const required = badge.requirement;
-                shouldUnlock = userProgress.wordsLearned.size >= required;
-            } else if (badge.id.startsWith('score-')) {
-                const required = badge.requirement;
-                shouldUnlock = userProgress.totalScore >= required;
-            } else if (badge.id.startsWith('streak-')) {
-                const required = badge.requirement;
-                shouldUnlock = userProgress.bestStreak >= required;
-            } else if (badge.id === 'memory-master') {
-                shouldUnlock = userProgress.memoryGamesCompleted >= badge.requirement;
+class Effects {
+    static createCelebration() {
+        const celebration = document.createElement('div');
+        celebration.className = 'celebration';
+        celebration.textContent = ['🌟', '⭐', '✨', '🎉', '🎊', '🎈', '🎁', '🏆'][Math.floor(Math.random() * 8)];
+        celebration.style.left = Math.random() * 80 + 10 + '%';
+        celebration.style.top = Math.random() * 80 + 10 + '%';
+
+        const container = document.getElementById('celebration-container');
+        if (container) {
+            container.appendChild(celebration);
+            setTimeout(() => celebration.remove(), 1000);
+        }
+    }
+
+    static createConfetti() {
+        const canvas = document.getElementById('confetti-canvas');
+        if (!canvas) return;
+
+        const ctx = canvas.getContext('2d');
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+
+        const confetti = [];
+        const confettiCount = 50;
+        const colors = ['#FF6B6B', '#4ECDC4', '#45B7D1', '#FFA07A', '#98D8C8', '#F7DC6F', '#BB8FCE'];
+
+        for (let i = 0; i < confettiCount; i++) {
+            confetti.push({
+                x: Math.random() * canvas.width,
+                y: Math.random() * canvas.height - canvas.height,
+                r: Math.random() * 6 + 4,
+                d: Math.random() * confettiCount,
+                color: colors[Math.floor(Math.random() * colors.length)],
+                tilt: Math.floor(Math.random() * 10) - 10,
+                tiltAngleIncremental: Math.random() * 0.07 + 0.05,
+                tiltAngle: 0
+            });
+        }
+
+        function draw() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+            for (let i = 0; i < confetti.length; i++) {
+                const c = confetti[i];
+                ctx.beginPath();
+                ctx.lineWidth = c.r / 2;
+                ctx.strokeStyle = c.color;
+                ctx.moveTo(c.x + c.tilt + c.r, c.y);
+                ctx.lineTo(c.x + c.tilt, c.y + c.tilt + c.r);
+                ctx.stroke();
             }
 
-            if (shouldUnlock) {
-                userProgress.unlockedBadges.push(badge.id);
-                showBadgeUnlocked(badge);
+            update();
+        }
+
+        function update() {
+            let remainingFlakes = 0;
+
+            for (let i = 0; i < confetti.length; i++) {
+                const c = confetti[i];
+                c.tiltAngle += c.tiltAngleIncremental;
+                c.y += (Math.cos(c.d) + 3 + c.r / 2) / 2;
+                c.tilt = Math.sin(c.tiltAngle - i / 3) * 15;
+
+                if (c.y <= canvas.height) remainingFlakes++;
+            }
+
+            if (remainingFlakes > 0) {
+                requestAnimationFrame(draw);
+            } else {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
             }
         }
-    });
 
-    saveUserProgress();
+        draw();
+    }
 }
 
-function showBadgeUnlocked(badge) {
-    createConfetti();
+// =====================
+// FONCTIONS GLOBALES (pour les handlers onclick)
+// =====================
 
-    setTimeout(() => {
-        alert(`🎉 مبروك! حصلت على شارة جديدة:\n${badge.icon} ${badge.name}\n${badge.description}`);
-    }, 500);
+function showSection(section) {
+    UI.showSection(section);
+}
+
+function showVocabularyCategory(category) {
+    Vocabulary.show(category);
+}
+
+function playAllVocabulary() {
+    Vocabulary.playAll();
+}
+
+function selectQuizType(type) {
+    Quiz.selectType(type);
+}
+
+function speakQuestion() {
+    Quiz.speakQuestion();
+}
+
+function nextQuestion() {
+    Quiz.next();
+}
+
+function resetQuiz() {
+    Quiz.reset();
+}
+
+function startMemoryGame() {
+    Memory.start();
 }
 
 function resetAllProgress() {
-    if (confirm('هل أنت متأكد من إعادة تعيين جميع الإحصائيات؟ هذا الإجراء لا يمكن التراجع عنه.')) {
-        localStorage.removeItem('frenchLearningProgress');
-        userProgress = {
-            totalScore: 0,
-            correctAnswers: 0,
-            gamesPlayed: 0,
-            bestStreak: 0,
-            wordsLearned: new Set(),
-            categoryProgress: {},
-            unlockedBadges: [],
-            memoryGamesCompleted: 0
-        };
-
-        Object.keys(vocabularyData).forEach(category => {
-            userProgress.categoryProgress[category] = {
-                learned: 0,
-                total: vocabularyData[category].length
-            };
-        });
-
-        saveUserProgress();
-        updateStatsPage();
-        updateHeaderStats();
-        alert('تم إعادة تعيين جميع الإحصائيات بنجاح!');
-    }
+    state.reset();
 }
 
 // =====================
-// VISUAL EFFECTS
+// INITIALISATION
 // =====================
 
-function createCelebration() {
-    const celebration = document.createElement('div');
-    celebration.className = 'celebration';
-    celebration.textContent = ['🌟', '⭐', '✨', '🎉', '🎊', '🎈', '🎁', '🏆'][Math.floor(Math.random() * 8)];
-    celebration.style.left = Math.random() * 80 + 10 + '%';
-    celebration.style.top = Math.random() * 80 + 10 + '%';
+let state;
 
-    const container = document.getElementById('celebration-container');
-    container.appendChild(celebration);
-
-    setTimeout(() => {
-        celebration.remove();
-    }, 1000);
-}
-
-function createConfetti() {
-    const canvas = document.getElementById('confetti-canvas');
-    const ctx = canvas.getContext('2d');
-
-    canvas.width = window.innerWidth;
-    canvas.height = window.innerHeight;
-
-    const confetti = [];
-    const confettiCount = 50;
-    const colors = ['#FF6B6B', '#4ECDC4', '#45B7D1', '#FFA07A', '#98D8C8', '#F7DC6F', '#BB8FCE'];
-
-    for (let i = 0; i < confettiCount; i++) {
-        confetti.push({
-            x: Math.random() * canvas.width,
-            y: Math.random() * canvas.height - canvas.height,
-            r: Math.random() * 6 + 4,
-            d: Math.random() * confettiCount,
-            color: colors[Math.floor(Math.random() * colors.length)],
-            tilt: Math.floor(Math.random() * 10) - 10,
-            tiltAngleIncremental: Math.random() * 0.07 + 0.05,
-            tiltAngle: 0
-        });
-    }
-
-    function drawConfetti() {
-        ctx.clearRect(0, 0, canvas.width, canvas.height);
-
-        for (let i = 0; i < confetti.length; i++) {
-            const c = confetti[i];
-            ctx.beginPath();
-            ctx.lineWidth = c.r / 2;
-            ctx.strokeStyle = c.color;
-            ctx.moveTo(c.x + c.tilt + c.r, c.y);
-            ctx.lineTo(c.x + c.tilt, c.y + c.tilt + c.r);
-            ctx.stroke();
-        }
-
-        updateConfetti();
-    }
-
-    function updateConfetti() {
-        let remainingFlakes = 0;
-
-        for (let i = 0; i < confetti.length; i++) {
-            const c = confetti[i];
-            c.tiltAngle += c.tiltAngleIncremental;
-            c.y += (Math.cos(c.d) + 3 + c.r / 2) / 2;
-            c.tilt = Math.sin(c.tiltAngle - i / 3) * 15;
-
-            if (c.y <= canvas.height) remainingFlakes++;
-        }
-
-        if (remainingFlakes > 0) {
-            requestAnimationFrame(drawConfetti);
-        } else {
-            ctx.clearRect(0, 0, canvas.width, canvas.height);
-        }
-    }
-
-    drawConfetti();
-}
-
-// =====================
-// UTILITY FUNCTIONS
-// =====================
-
-function shuffleArray(array) {
-    const newArray = [...array];
-    for (let i = newArray.length - 1; i > 0; i--) {
-        const j = Math.floor(Math.random() * (i + 1));
-        [newArray[i], newArray[j]] = [newArray[j], newArray[i]];
-    }
-    return newArray;
-}
+document.addEventListener('DOMContentLoaded', () => {
+    state = new AppState();
+    UI.init();
+});
 
 // Handle window resize for confetti canvas
 window.addEventListener('resize', () => {
     const canvas = document.getElementById('confetti-canvas');
-    canvas.width = window.innerWidth;
-    canvas.height = window.innerHeight;
+    if (canvas) {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+    }
 });
